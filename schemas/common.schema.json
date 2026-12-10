@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentmesh:schemas:1.0:common.schema.json",
+  "title": "AgentMesh Common Types (design draft)",
+  "description": "Shared primitive and enum definitions for AgentMesh Protocol 1.0. URN identifiers are design-time only and do not represent deployed services.",
+  "definitions": {
+    "TaskId": {
+      "type": "string",
+      "pattern": "^T-[0-9]{4}-[0-9]{4}$",
+      "description": "Task identifier, e.g. T-2026-0001"
+    },
+    "MessageId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Globally unique message identifier"
+    },
+    "AgentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Globally unique agent identity"
+    },
+    "EvidenceId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Globally unique evidence identifier"
+    },
+    "ProtocolVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "MAJOR.MINOR protocol version"
+    },
+    "IsoDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp with timezone"
+    },
+    "Role": {
+      "type": "string",
+      "enum": ["PM", "EXECUTOR", "REVIEWER"]
+    },
+    "RecordedBy": {
+      "type": "string",
+      "enum": ["AGENT", "HUMAN"],
+      "description": "AGENT = automatic; HUMAN = manual registration (L0 path)"
+    },
+    "IntegrationLevel": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3"]
+    },
+    "Platform": {
+      "type": "string",
+      "enum": ["chatgpt", "claude", "gemini", "workbuddy", "local_model", "other"]
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": ["R0", "R1", "R2", "R3"]
+    },
+    "TaskState": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "READY",
+        "DISPATCHED",
+        "ACKNOWLEDGED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "SUBMITTED",
+        "VERIFYING",
+        "REVISION_REQUIRED",
+        "ACCEPTED",
+        "REJECTED",
+        "CANCELLED"
+      ]
+    },
+    "ReviewDecision": {
+      "type": "string",
+      "enum": ["ACCEPT", "REJECT", "REVISION_REQUIRED"]
+    },
+    "CriterionResult": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"]
+    },
+    "EvidenceType": {
+      "type": "string",
+      "enum": [
+        "COMMIT",
+        "TEST_REPORT",
+        "DOCUMENT",
+        "SCREENSHOT",
+        "LOG",
+        "MEASUREMENT",
+        "EXTERNAL_LINK",
+        "ATTESTATION",
+        "REVIEW_RECORD"
+      ]
+    },
+    "Sensitivity": {
+      "type": "string",
+      "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]
+    },
+    "AcId": {
+      "type": "string",
+      "pattern": "^AC-.+",
+      "description": "Acceptance criterion identifier"
+    },
+    "Priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    }
+  }
+}

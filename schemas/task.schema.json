@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentmesh:schemas:1.0:task.schema.json",
+  "title": "Task Protocol (design draft)",
+  "description": "Task creation message. Acceptance criteria and evidence requirement must be non-empty. R2/R3 tasks require an authorization reference (if/then encodes design intent; enforcement is also stated in protocol-spec.md).",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "message_type": { "const": "TASK" },
+        "payload": {
+          "type": "object",
+          "required": [
+            "title",
+            "description",
+            "owner_agent_id",
+            "assignee_role",
+            "priority",
+            "state",
+            "acceptance_criteria",
+            "evidence_requirement",
+            "risk_level"
+          ],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "owner_agent_id": { "$ref": "common.schema.json#/definitions/AgentId" },
+            "assignee_role": { "$ref": "common.schema.json#/definitions/Role" },
+            "priority": { "$ref": "common.schema.json#/definitions/Priority" },
+            "state": { "$ref": "common.schema.json#/definitions/TaskState" },
+            "acceptance_criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "text", "verification"],
+                "properties": {
+                  "id": { "$ref": "common.schema.json#/definitions/AcId" },
+                  "text": { "type": "string", "minLength": 1 },
+                  "verification": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "evidence_requirement": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "common.schema.json#/definitions/EvidenceType" }
+            },
+            "dependencies": {
+              "type": "array",
+              "items": { "$ref": "common.schema.json#/definitions/TaskId" }
+            },
+            "risk_level": { "$ref": "common.schema.json#/definitions/RiskLevel" },
+            "authorization_ref": { "type": ["string", "null"] },
+            "due_at": { "$ref": "common.schema.json#/definitions/IsoDateTime" }
+          },
+          "if": {
+            "properties": {
+              "risk_level": { "enum": ["R2", "R3"] }
+            }
+          },
+          "then": {
+            "required": ["authorization_ref"]
+          }
+        }
+      }
+    }
+  ]
+}

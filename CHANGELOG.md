@@ -1,0 +1,47 @@
+# Changelog
+
+本文件记录 AgentMesh 项目文档与设计的变更。格式参考 Keep a Changelog，版本号为设计基线版本。
+
+## [Unreleased]
+
+_暂无_
+
+## [0.1.0] — 2026-12-10 — Phase 0 设计基线初稿
+
+### Added（新增）
+
+- `DESIGN_TASK_ACK.md`：设计任务回执。
+- `docs/product/PRD.md`（D01）：产品定位、三类场景、10 项需求、成功指标、与多 Agent 对话工具的边界。
+- `docs/architecture/system-design.md`（D02-A）：八层逻辑架构、模块职责与依赖、权威与一致性模型。
+- `docs/architecture/agent-adapter.md`（D02-B）：统一 Agent Adapter 接口设计稿、L0–L3 接入等级、平台能力差异、错误与降级。
+- `docs/protocol/protocol-spec.md`（D03-A）：五类协议、统一信封、版本兼容策略与协议样例。
+- `docs/protocol/task-lifecycle.md`（D03-B）：12 状态与合法转换、非法转换、返工机制、关闭记录保留。
+- `docs/protocol/evidence-spec.md`（D03-C）：证据类型、证据对象、E0–E3 充分性等级、核验流程与禁止做法。
+- `schemas/`：8 个 JSON Schema 设计稿及说明（已通过 JSON 格式校验）。
+- `docs/skills/skill-standard.md`（D04-A）：Skill 命名、Frontmatter、职责边界、测试与版本规范。
+- `skills/pm/SKILL.md`、`skills/executor/SKILL.md`、`skills/reviewer/SKILL.md`：三个角色 Skill 设计稿。
+- `docs/architecture/workspace-design.md`（D05-A）：统一 Workspace 抽象、双平台架构、权威规则、三阶段同步策略与异常处理矩阵。
+- `docs/architecture/feishu-integration.md`（D05-B）：飞书接入设计假设、文档与 ID 管理、权限令牌、版本附件、重试与人工交接；明确本阶段不连接真实飞书。
+- `docs/architecture/security-model.md`（D06）：R0–R3 风险分级、身份 / 能力 / 工具 / 项目 / 数据权限、授权、审计、撤销、紧急停止与安全权限矩阵。
+- `docs/product/MVP-plan.md`（D07）：MVP 闭环、功能清单、优先级、依赖、阶段、测试方案、验收清单、风险与暂缓功能。
+- `docs/decisions/ADR-0001.md` ~ `ADR-0004.md`（D08）：Hybrid 协作、GitHub 事实中心、Modular Skills、GitHub + 飞书工作空间。
+- `ROADMAP.md`、`README.md`：项目入口与发展路线。
+- `OPEN_ISSUES.md`：未解决问题与待 PM 决策事项。
+- `PHASE0_HANDOVER.md`：完工交接与自检结果。
+
+### Notes（说明）
+
+- 本版本**不包含**任何业务代码、API 实现、Git 初始化 / 推送或真实飞书数据连接。
+- 已确认的 ADR-0001~0004 原样记录，未擅自改变。
+- 飞书 API 能力与平台权限均为设计假设，标注为待验证。
+- 尚未由 ChatGPT 独立审查，基线未冻结；交接不等于验收通过。
+
+---
+
+## 版本约定
+
+- `MAJOR`：设计基线结构性变更（架构 / 协议主版本变化）。
+- `MINOR`：新增设计文档或能力规划，不改变既有决策。
+- `PATCH`：措辞修正、格式调整、错漏订正。
+
+> 后续阶段（Phase 1+）的实施变更另行记录，并与本设计基线版本建立对应关系。

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentmesh:schemas:1.0:acknowledgement.schema.json",
+  "title": "Acknowledgement Protocol (design draft)",
+  "description": "Executor acknowledgement. L0 manual registration must set envelope.recorded_by = HUMAN.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "message_type": { "const": "ACKNOWLEDGEMENT" },
+        "payload": {
+          "type": "object",
+          "required": ["accepted", "capabilities_confirmed"],
+          "properties": {
+            "accepted": { "type": "boolean" },
+            "reason": { "type": ["string", "null"] },
+            "capabilities_confirmed": { "type": "boolean" },
+            "declared_integration_level": { "$ref": "common.schema.json#/definitions/IntegrationLevel" },
+            "declined_reason_if_any": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  ]
+}

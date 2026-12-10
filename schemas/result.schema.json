@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentmesh:schemas:1.0:result.schema.json",
+  "title": "Result Protocol (design draft)",
+  "description": "Result submission. evidence_refs must be non-empty; self_check.claim may only be SUBMITTED_FOR_REVIEW. Executor must not claim ACCEPTED.",
+  "allOf": [
+    { "$ref": "envelope.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "message_type": { "const": "RESULT" },
+        "payload": {
+          "type": "object",
+          "required": ["deliverable_refs", "evidence_refs", "self_check"],
+          "properties": {
+            "deliverable_refs": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "evidence_refs": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "common.schema.json#/definitions/EvidenceId" },
+              "description": "SUBMITTED requires evidence; E0 (no evidence) submissions are invalid."
+            },
+            "self_check": {
+              "type": "object",
+              "required": ["criteria_checked", "claim"],
+              "properties": {
+                "criteria_checked": {
+                  "type": "array",
+                  "items": { "$ref": "common.schema.json#/definitions/AcId" }
+                },
+                "notes": { "type": "string" },
+                "claim": {
+                  "type": "string",
+                  "enum": ["SUBMITTED_FOR_REVIEW"],
+                  "description": "Only SUBMITTED_FOR_REVIEW is allowed; ACCEPT is forbidden for Executor."
+                }
+              }
+            },
+            "revision_of": {
+              "type": ["string", "null"],
+              "description": "Required when this is a rework submission; points to original task or previous revision."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

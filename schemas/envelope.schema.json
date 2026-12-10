@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:agentmesh:schemas:1.0:envelope.schema.json",
+  "title": "AgentMesh Message Envelope (design draft)",
+  "description": "Common envelope shared by all five AgentMesh protocol messages. Unknown fields are allowed and should be logged as warnings by consumers.",
+  "type": "object",
+  "required": [
+    "message_id",
+    "protocol_ver",
+    "message_type",
+    "task_id",
+    "revision",
+    "role",
+    "sender",
+    "recorded_by",
+    "source_of_truth",
+    "payload",
+    "timestamp"
+  ],
+  "properties": {
+    "message_id": { "$ref": "common.schema.json#/definitions/MessageId" },
+    "protocol_ver": { "$ref": "common.schema.json#/definitions/ProtocolVersion" },
+    "message_type": {
+      "type": "string",
+      "enum": ["TASK", "ACKNOWLEDGEMENT", "PROGRESS", "RESULT", "REVIEW"]
+    },
+    "task_id": { "$ref": "common.schema.json#/definitions/TaskId" },
+    "correlation_id": { "$ref": "common.schema.json#/definitions/MessageId" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "role": { "$ref": "common.schema.json#/definitions/Role" },
+    "sender": {
+      "type": "object",
+      "required": ["agent_id", "platform", "integration_level"],
+      "properties": {
+        "agent_id": { "$ref": "common.schema.json#/definitions/AgentId" },
+        "platform": { "$ref": "common.schema.json#/definitions/Platform" },
+        "integration_level": { "$ref": "common.schema.json#/definitions/IntegrationLevel" }
+      }
+    },
+    "recorded_by": { "$ref": "common.schema.json#/definitions/RecordedBy" },
+    "source_of_truth": {
+      "type": "string",
+      "pattern": "^github://",
+      "description": "Authoritative GitHub reference; GitHub is the default source of truth per ADR-0002."
+    },
+    "payload": { "type": "object" },
+    "timestamp": { "$ref": "common.schema.json#/definitions/IsoDateTime" }
+  }
+}
