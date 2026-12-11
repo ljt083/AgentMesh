@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D03-B |
 | 版本 | v1.0（设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 依赖 | protocol-spec.md（D03-A）、evidence-spec.md（D03-C） |
 | 文档性质 | 状态机设计稿，不含运行代码 |
 
@@ -134,11 +134,12 @@ stateDiagram-v2
 
 1. 只有 Reviewer 可在 VERIFYING 阶段产生 `REVISION_REQUIRED`。
 2. 返工必须携带 `revision_of` 指向原任务 ID 或上一轮提交标识。
-3. 返工可以两种形态：
-   - **同任务新一轮**：保留 `task_id`，`revision` 递增，携带上一轮验收意见；
-   - **新任务**：新 `task_id`，`revision_of` 指向原 `task_id`，继承验收标准与失败项。
-4. 返工不得删除原任务的历史与证据；原提交与验收意见必须保留。
-5. 多次返工形成链条，可追溯每一轮失败原因与改进。
+3. 返工统一为两种形态，由协议字段 `rework_mode` 显式标识：
+   - **`SAME_TASK_REVISION`（同任务新一轮）**：保留 `task_id`，信封 `revision` 递增，`revision_of` 指向上一轮提交，携带上一轮验收意见；
+   - **`NEW_TASK_REFERENCE`（新任务）**：使用新 `task_id`，`revision_of` 指向原 `task_id`，继承验收标准与失败项。
+4. **约束强度（已按 ChatGPT 审查意见校准）**：`revision_of` 的条件必填已由 Draft-07 `if/then` 在 `result.schema.json`（`rework_mode ∈ {SAME_TASK_REVISION, NEW_TASK_REFERENCE}` 时必填）与 `review.schema.json`（`decision=REVISION_REQUIRED` 时必填）中**可执行地强制**；不再仅以文字描述替代 Schema 约束。注意：Schema 只校验字段存在与类型，**"revision_of 必须指向真实存在的原任务"属于运行时引用完整性校验**，不由 JSON Schema 表达，列入技术验证门 VG-02。
+5. 返工不得删除原任务的历史与证据；原提交与验收意见必须保留。
+6. 多次返工形成链条，可追溯每一轮失败原因与改进；默认上限 3 轮（DEC-P0-02）。
 
 ### 6.2 返工流程图
 
@@ -146,8 +147,8 @@ stateDiagram-v2
 flowchart LR
     A[VERIFYING] -->|REVISION_REQUIRED| B[原任务保留验收意见]
     B --> C{返工形态}
-    C -->|同任务新一轮| D[revision+1\nrevision_of=上轮]
-    C -->|新任务| E[新 task_id\nrevision_of=原任务]
+    C -->|SAME_TASK_REVISION| D[同 task_id\nrevision+1\nrevision_of=上轮]
+    C -->|NEW_TASK_REFERENCE| E[新 task_id\nrevision_of=原任务]
     D --> F[READY→DISPATCHED→…→SUBMITTED]
     E --> F
     F --> G[VERIFYING]

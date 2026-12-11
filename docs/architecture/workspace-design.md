@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D05-A |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 相关决策 | ADR-0002（GitHub 事实中心）、ADR-0004（GitHub + 飞书双工作空间） |
 | 相关文档 | system-design.md、feishu-integration.md、security-model.md |
 | 文档性质 | 架构设计稿，不含实现代码；不连接真实飞书 |

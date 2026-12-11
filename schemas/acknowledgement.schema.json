@@ -9,6 +9,7 @@
       "type": "object",
       "properties": {
         "message_type": { "const": "ACKNOWLEDGEMENT" },
+        "role": { "const": "EXECUTOR" },
         "payload": {
           "type": "object",
           "required": ["accepted", "capabilities_confirmed"],

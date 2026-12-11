@@ -9,6 +9,7 @@
       "type": "object",
       "properties": {
         "message_type": { "const": "TASK" },
+        "role": { "const": "PM" },
         "payload": {
           "type": "object",
           "required": [

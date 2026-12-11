@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D03-A |
 | 版本 | v1.0（设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 协议版本 | `1.0`（MAJOR.MINOR） |
 | 相关文档 | task-lifecycle.md、evidence-spec.md、schemas/ |
 | 文档性质 | 协议设计稿与样例，不含运行代码 |
@@ -83,6 +83,20 @@ AgentMesh Protocol 是跨角色、跨平台协作的**统一语言**。它规定
 ---
 
 ## 4. 五类协议
+
+### 4.0 消息类型与发送角色约束（Schema 强制）
+
+每类协议消息的信封 `role` 由 Schema 以 `const` 强制，不是仅靠文字约定。发送方身份与 `role` 不符的消息视为协议违规，接收方应拒绝并记录审计事件。
+
+| 消息类型 | `message_type` | 强制 `role` | Schema 落点 |
+| --- | --- | --- | --- |
+| Task Protocol | `TASK` | `PM` | `task.schema.json` → `role.const="PM"` |
+| Acknowledgement Protocol | `ACKNOWLEDGEMENT` | `EXECUTOR` | `acknowledgement.schema.json` → `role.const="EXECUTOR"` |
+| Progress Protocol | `PROGRESS` | `EXECUTOR` | `progress.schema.json` → `role.const="EXECUTOR"` |
+| Result Protocol | `RESULT` | `EXECUTOR` | `result.schema.json` → `role.const="EXECUTOR"` |
+| Review Protocol | `REVIEW` | `REVIEWER` | `review.schema.json` → `role.const="REVIEWER"` |
+
+> **验收结论仅由 Reviewer 产生**：`REVIEW`（含 `decision=ACCEPT`）被 Schema 约束为 `role=REVIEWER`；Executor 只能发 `RESULT`（`role=EXECUTOR`，`self_check.claim` 仅允许 `SUBMITTED_FOR_REVIEW`）。"Executor 不得是本次 Reviewer"属于跨消息运行时校验，见 `task-lifecycle.md` §8，不由单个 Schema 表达。
 
 ### 4.1 Task Protocol（任务协议）
 
@@ -180,6 +194,7 @@ AgentMesh Protocol 是跨角色、跨平台协作的**统一语言**。它规定
       "notes": "本地已跑通 12 条用例。",
       "claim": "SUBMITTED_FOR_REVIEW"
     },
+    "rework_mode": "INITIAL",
     "revision_of": null
   }
 }
@@ -189,7 +204,10 @@ AgentMesh Protocol 是跨角色、跨平台协作的**统一语言**。它规定
 
 1. `evidence_refs` 不得为空，且每条须能在证据规范（D03-C）中定位。
 2. `self_check.claim` 只能是 `SUBMITTED_FOR_REVIEW`，**不得写 `ACCEPTED`**。
-3. 返工提交必须填写 `revision_of`（原任务或上一轮提交标识）。
+3. `rework_mode` 取 `INITIAL` / `SAME_TASK_REVISION` / `NEW_TASK_REFERENCE`：首次提交为 `INITIAL`；两种返工模式均须填写 `revision_of`。**该条件必填由 `result.schema.json` 的 Draft-07 `if/then` 强制**，不再是纯文字约定。
+   - `SAME_TASK_REVISION`：保留 `task_id`，信封 `revision` 递增，`revision_of` 指向上一轮提交。
+   - `NEW_TASK_REFERENCE`：使用新 `task_id`，`revision_of` 指向原任务 ID。
+   两种模式在 `task-lifecycle.md` §6 有完整定义；返工不得篡改历史记录。
 
 ### 4.5 Review Protocol（验收协议）
 
@@ -207,7 +225,8 @@ AgentMesh Protocol 是跨角色、跨平台协作的**统一语言**。它规定
     "evidence_check": [
       { "evidence_id": "ev-2026-0102", "verified": true, "note": "测试报告可复现" }
     ],
-    "revision_of": null,
+    "revision_of": "T-2026-0001",
+    "rework_mode": "SAME_TASK_REVISION",
     "comments": "请补充第 11 次请求用例后重新提交。",
     "reviewer_id": "agent-reviewer-01"
   }
@@ -220,7 +239,8 @@ AgentMesh Protocol 是跨角色、跨平台协作的**统一语言**。它规定
 2. `criteria_results` 必须逐条覆盖任务的 `acceptance_criteria`。
 3. `decision=ACCEPT` 时，所有 `criteria_results.result` 必须为 PASS。
 4. `decision=REVISION_REQUIRED` 或 `REJECT` 时必须给出 `comments` 与失败条目。
-5. Reviewer 不得是提交该 RESULT 的 Executor。
+5. `decision=REVISION_REQUIRED` 时必须填写 `revision_of`（指向被返工任务），并可声明 `rework_mode`；**该条件必填由 `review.schema.json` 的 Draft-07 `if/then` 强制**。
+6. Reviewer 不得是提交该 RESULT 的 Executor（跨消息运行时规则，见 `task-lifecycle.md` §8）。
 
 ---
 

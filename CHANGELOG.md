@@ -6,6 +6,22 @@
 
 _暂无_
 
+## [0.2.1] — 2026-12-11 — ChatGPT 审查意见修订（PR #1 评论 7609115141）
+
+### Changed（修订）
+
+- **R3 双人批准范围**：PM-DECISIONS DEC-P0-06 追加适用范围澄清，`security-model.md` §4.2/§9 与 pm/reviewer SKILL 统一为"所有 R3 操作双人逐项批准"，不缩窄为高影响三类。
+- **协议 Schema 角色约束**：5 个协议 Schema 新增 `role` const（TASK=PM、ACK/PROGRESS/RESULT=EXECUTOR、REVIEW=REVIEWER），`protocol-spec.md` 新增 §4.0 角色约束表。
+- **返工条件必填**：`result.schema.json` / `review.schema.json` 用 Draft-07 `if/then` 强制 `revision_of` 条件必填，统一两种返工模式（`rework_mode`），不再仅靠文字描述。
+- **$ref 检查器**：`tests/schema_check.py` 重写为递归解析文件 + JSON Pointer，覆盖 envelope，未知引用非零退出；新增角色/条件约束校验与负向测试。
+- **文档状态**：D01–D08 文档头统一为"Phase 0 审查修订稿，待最终验收（基线未冻结）"。
+- **审查报告**：`PHASE0_REVIEW_REPORT.md` 重写，区分 R1/R2 两轮、逐项记录六项意见证据，所有结论标注为执行方自检。
+
+### Notes
+
+- 本版本继续在 `phase0/design-review` 分支，提交新 Commit 至 PR #1，**不自行合并**，等待 ChatGPT 复审。
+- PATCH 级修订：措辞、约束强度校准与状态同步，未改变已确认 ADR 与九项决策实质。
+
 ## [0.2.0] — 2026-12-11 — Phase 0 正式设计审查与基线完善（AM-P0-REVIEW-001）
 
 ### Added（新增）

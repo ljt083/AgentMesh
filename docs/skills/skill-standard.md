@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D04-A |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 相关决策 | ADR-0003（Modular Skills） |
 | 相关文档 | protocol-spec.md、task-lifecycle.md、agent-adapter.md、security-model.md |
 | 文档性质 | Skill 设计规范，不含运行代码 |

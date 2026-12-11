@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D07 |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 对应阶段 | Phase 1 — Skill MVP（本文件为规划，Stage 尚未实施） |
 | 相关文档 | PRD.md、system-design.md、protocol-spec.md、skill-standard.md、security-model.md |
 | 文档性质 | 实施与验收规划稿，不含实现代码 |
