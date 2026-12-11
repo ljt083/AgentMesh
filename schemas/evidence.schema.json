@@ -49,7 +49,10 @@
         "verified_at": { "type": ["string", "null"], "format": "date-time" }
       }
     },
-    "sensitivity": { "$ref": "common.schema.json#/definitions/Sensitivity" },
+    "sensitivity": {
+      "$ref": "common.schema.json#/definitions/Sensitivity",
+      "description": "CONFIDENTIAL evidence requires BOTH AgentMesh authorization and platform permission (stricter wins, DEC-P0-04); copying/transferring confidential body without explicit authorization is forbidden."
+    },
     "notes": { "type": "string" },
     "supersedes": {
       "type": ["string", "null"],

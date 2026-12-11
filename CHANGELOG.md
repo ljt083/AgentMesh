@@ -6,6 +6,28 @@
 
 _暂无_
 
+## [0.2.0] — 2026-12-11 — Phase 0 正式设计审查与基线完善（AM-P0-REVIEW-001）
+
+### Added（新增）
+
+- `docs/decisions/PM-DECISIONS-PHASE0.md`：九项已生效 PM 决策记录（DEC-P0-01~09）。
+- `reports/phase0/PHASE0_REVIEW_REPORT.md`：审查报告（修改清单、决策落实、一致性检查、自检）。
+- `tasks/phase0/PHASE0_DESIGN_TASK.md`、`reports/phase0/DESIGN_TASK_ACK.md`：D01–D08 任务书与正式接单回执。
+
+### Changed（修订）
+
+- 落实九项 PM 决策到 D01–D08：角色兼任与验收独立性、3 轮返工上限、紧急停止权限、机密双权限取严、R2 24 小时授权、R3 双人批准、停止后复审恢复、MVP 强制 L1 验证、飞书 API 暂不冻结。
+- 统一架构术语为"八个逻辑模块（六层主运行栈 + 两层横切能力）"，涉及 README、system-design、MVP-plan、架构图与历史回执。
+- `OPEN_ISSUES.md` v0.2：九项已裁决事项移入"已裁决"区并指向决策文件；未解决事项保留责任人、影响与验证阶段；新增技术验证门 VG-01~03。
+- 根目录 `DESIGN_TASK_ACK.md` 标记为历史文件，规范位置改为 `reports/phase0/DESIGN_TASK_ACK.md`。
+- 修正 README / PHASE0_HANDOVER / security-model 中关于"未初始化 Git / 未推送远程"的过期描述。
+- 三个 `SKILL.md` 版本由 0.1.0 升至 0.2.0，落实决策边界。
+
+### Notes
+
+- 本版本在工作分支 `phase0/design-review` 提交 PR 至 main，**不自行合并**，等待 ChatGPT 独立审查。
+- 提交不等于验收通过；基线冻结以 ChatGPT 审查结论为准。
+
 ## [0.1.0] — 2026-12-10 — Phase 0 设计基线初稿
 
 ### Added（新增）

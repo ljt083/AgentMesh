@@ -182,7 +182,7 @@
 
 - **F02 状态机**：SUBMITTED 之后必须经过 VERIFYING 才能到 ACCEPTED / REJECTED / REVISION_REQUIRED；任何路径不得从 SUBMITTED 直接跳到 ACCEPTED 而绕过审查记录。
 - **F05 提交校验**：缺少证据引用的 RESULT 不得提交。
-- **F07 职责分离**：Executor 不得执行 REVIEW；PM 不得代替 Executor 产出交付物；若角色兼任，验收判断仍需独立记录并说明。
+- **F07 职责分离（DEC-P0-01 已生效）**：Executor 不得执行 REVIEW；PM 不得代替 Executor 产出交付物；MVP 中 **Executor 与 Reviewer 必须分离**；PM 与 Reviewer 可兼任但不得验收自己执行的任务，兼任时验收判断仍需独立记录并说明；R2/R3 须人类参与最终授权或复核。
 - **F08 返工**：每次返工生成新任务或新版本，通过 `revision_of` 关联原任务。
 - **F14 权限**：AgentMesh 内部授权不等于 GitHub / 飞书平台的实际权限；平台侧权限由平台管理员另行授予。
 - **F19 同步**：禁止默认使用“最后写入覆盖”。
@@ -327,10 +327,16 @@ flowchart TD
 
 ---
 
-## 12. 待 PM 决策
+## 12. 已裁决事项与剩余待决
 
-1. PM 与 Reviewer 是否允许同一 Agent 兼任（当前设计：可兼任但验收必须独立记录）。
-2. MVP 项目记忆的最小字段集是否需要收窄。
-3. 成功指标中是否设定量化阈值，以及由谁在何时采集。
+**已裁决（见 `docs/decisions/PM-DECISIONS-PHASE0.md`）**：
+
+1. 角色兼任（DEC-P0-01）：PM 与 Reviewer 可由同一 Agent 承担，但不得验收自己执行的任务；MVP 中 Executor 与 Reviewer 必须分离；R2/R3 须人类参与最终授权或复核。PRD 中"若角色兼任，验收判断仍需独立记录"的表述据此生效。
+2. MVP L1 验证（DEC-P0-08）：MVP 必须至少完成一个真实平台的 L1 Skill-assisted 验证，同时保留 L0 人工闭环。
+
+**剩余待 PM 决策**：
+
+1. MVP 项目记忆的最小字段集是否需要收窄。（OI-P02，P1）
+2. 成功指标中是否设定量化阈值，以及由谁在何时采集。（OI-P03，P1）
 
 > 以上事项同步记录于 `OPEN_ISSUES.md`。本 PRD 中的相关表述均为设计假设，未描述为已实现能力。

@@ -1,7 +1,7 @@
 ---
 name: AgentMesh PM Skill
 id: agentmesh-pm
-version: 0.1.0
+version: 0.2.0
 role: PM
 protocol_compat: "1.0"
 integration_levels: [L0, L1, L2, L3]
@@ -33,10 +33,13 @@ description: >
 
 - ❌ 不代替 Executor 执行任务或产出交付物。
 - ❌ 不自行给出 ACCEPT / REJECT 验收结论（由 Reviewer 产生）。
+- ❌ **若 PM 兼任 Reviewer，不得验收自己执行的任务**；MVP 中 Executor 与 Reviewer 必须分离（DEC-P0-01）。
 - ❌ 不为迁就交付而修改验收标准。
-- ❌ 不绕过 R2/R3 授权。
+- ❌ 不绕过 R2/R3 授权；R2 最长 24 小时、按单任务 / 单操作 / 单资源授权（DEC-P0-05）；R3 高影响操作须双人批准（项目管理员 + 安全负责人，DEC-P0-06）。
 
-PM 是“流程所有者”，不是“执行者”，也不是“最终裁判”。
+**项目初始化时必须登记**：R3 批准人名单（项目管理员、安全负责人）与 R2 授权规则（DEC-P0-05 / 06）。
+
+PM 是"流程所有者"，不是"执行者"，也不是"最终裁判"。
 
 ## 2. 输入格式
 
@@ -87,12 +90,15 @@ PM 是“流程所有者”，不是“执行者”，也不是“最终裁判�
 | Reviewer 结论 | PM 动作 |
 | --- | --- |
 | ACCEPT | 状态 `VERIFYING → ACCEPTED`，保留验收记录，任务关闭 |
-| REVISION_REQUIRED | 生成返工（同任务 `revision+1` 或新任务 `revision_of`），继承失败项，状态回 `READY` 后重新派发 |
+| REVISION_REQUIRED | 生成返工（同任务 `revision+1` 或新任务 `revision_of`），继承失败项，状态回 `READY` 后重新派发；**默认最多 3 轮，超限转 BLOCKED 交 PM 裁决，不自动失败（DEC-P0-02）** |
 | REJECT | 状态 `VERIFYING → REJECTED`，记录拒绝理由，不自动返工 |
 
 ### 3.6 紧急停止
 
-R3 场景或安全事件下，PM 可将非终态任务转 `CANCELLED`，必须记录原因与授权依据（见 D06）。
+- **Agent 层**：PM Skill 可报告风险并暂停自身相关操作，但**不得触发全局停止**（DEC-P0-03）。
+- **全局 / 平台 / 项目级停止**：仅人类项目管理员或安全负责人可触发。
+- R3 场景或安全事件下，可将非终态任务转 `CANCELLED`，必须记录原因与授权依据（见 D06）。
+- 停止后由项目管理员与安全负责人共同复审，1 个工作日内形成记录；**恢复须重新明确批准**（DEC-P0-07）。
 
 ## 4. 输出格式
 
@@ -140,4 +146,4 @@ R3 场景或安全事件下，PM 可将非终态任务转 `CANCELLED`，必须�
 
 ## 9. 版本管理
 
-版本 `0.1.0`。变更职责边界或消息结构须升 MAJOR；新增能力升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。
+版本 `0.2.0`（Phase 0 审查修订：落实 DEC-P0-01 / 02 / 03 / 05 / 06 / 07）。变更职责边界或消息结构须升 MAJOR；新增能力升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。

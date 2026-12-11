@@ -54,17 +54,28 @@
 | 验收结论仅 Reviewer 产生 | `review.schema.json` → `payload.reviewer_id` 必填 + role 约束 |
 | 返工必须关联原任务 | `review.schema.json` / `result.schema.json` → `revision_of` |
 | R2/R3 需授权引用 | `task.schema.json` → `authorization_ref` 条件必填（文字规则 + 设计稿说明） |
+| 机密证据双权限取严 | `common.schema.json` → `Sensitivity` 枚举含 `CONFIDENTIAL`；`evidence.schema.json` → `sensitivity.description` 标注 DEC-P0-04 设计意图 |
 
-## 6. 已知限制（本阶段）
+## 6. 检查结果（AM-P0-REVIEW-001）
+
+执行 `python tests/schema_check.py`（设计期结构检查）：
+
+- **语法**：8 个 Schema 全部通过 JSON 语法解析。
+- **交叉引用**：所有 `$ref`（共 44 处）均可在 `common.schema.json` 的 definitions 或 `envelope.schema.json` 中解析，无悬空引用。
+- **业务规则锚点**：验收标准、证据强制、自检禁止 ACCEPTED、返工关联、授权引用、机密级别等锚点均存在。
+
+> **重要区分**：上述为**设计期语法 / 结构 / 锚点检查**，通过不代表运行时业务规则校验通过。状态机合法转换、`if/then` 条件必填等需在 Phase 2 用 `ajv` 等校验器实测（见技术验证门 VG-02）。
+
+## 7. 已知限制（本阶段）
 
 - 条件必填（如 `risk_level=R2/R3` 时 `authorization_ref` 必填）在文档中作为规范文字强制，Schema 中以 `if/then` 表达设计意图，未做运行时验证。
 - 状态机合法转换（见 `task-lifecycle.md`）不由本目录 Schema 表达，需后续工具化实现。
-- Schema 尚未通过 `ajv` 等校验器实测，仅做格式与结构自检。
+- Schema 尚未通过 `ajv` 等校验器实测。
 
-## 7. 开放问题
+## 8. 开放问题
 
-1. 是否将状态机规则编码为 Schema（如 `oneOf` 状态转换）还是独立规则引擎？
-2. 是否需要为 L0 人工登记增加 `manual_witness` 字段？
-3. 证据哈希在 MVP 是推荐还是对 R3 强制？
+1. 是否将状态机规则编码为 Schema（如 `oneOf` 状态转换）还是独立规则引擎？（OI-T09，P1）
+2. 是否需要为 L0 人工登记增加 `manual_witness` 字段？（OI-T03，P1）
+3. 证据哈希在 MVP 是推荐还是对 R3 强制？（OI-E03，P1）
 
-> 详见 `OPEN_ISSUES.md`（项目根目录）。
+> 详见 `OPEN_ISSUES.md`（项目根目录）与 `docs/decisions/PM-DECISIONS-PHASE0.md`。

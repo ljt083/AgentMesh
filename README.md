@@ -4,10 +4,11 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 当前阶段 | Phase 0 — 产品与架构设计 |
-| 文档状态 | 设计稿初稿，待 ChatGPT 独立审查并冻结基线 |
-| 实现状态 | **无业务代码、无 API 实现、无真实飞书连接、无 Git 远程推送** |
-| 已确认决策 | ADR-0001 ~ ADR-0004 |
+| 当前阶段 | Phase 0 — 正式设计审查与基线完善（AM-P0-REVIEW-001） |
+| 文档状态 | 审查修订稿，待 ChatGPT 独立审查并冻结基线 |
+| 实现状态 | **无业务代码、无 API 实现、无真实飞书连接**（仓库已建、文档已推送，见下） |
+| 仓库 | https://github.com/ljt083/AgentMesh （Public，独立于 MathFilm AI） |
+| 已确认决策 | ADR-0001 ~ ADR-0004；PM-DECISIONS-PHASE0（九项已生效决策） |
 | 独立性 | **与 MathFilm AI 完全解耦，可服务于任何项目** |
 
 ---
@@ -29,28 +30,40 @@ AgentMesh 是一套独立的、协议驱动的多平台大模型与 AI Agent 协
 7. **安全与授权**：R0–R3 风险分级；R2/R3 授权、R3 逐项批准；审计、撤销与紧急停止。
 8. **项目记忆**：跨会话、跨平台记录决策与约定，受权限约束。
 
-## 3. 架构概览
+## 3. 架构概览（八个逻辑模块）
+
+统一表述：**八个逻辑模块，其中六层构成主运行栈，两层提供横切能力。**
 
 ```mermaid
 flowchart TB
-    subgraph 横切
+    subgraph STACK["六层主运行栈"]
+        P[Protocol Layer]
+        S[Skill Layer]
+        A[Agent Adapter Layer]
+        T[Task Management Layer]
+        E[Evidence & Review Layer]
+        W[Workspace Layer]
+        P --> S
+        S --> A
+        S --> T
+        S --> E
+        T --> W
+        E --> W
+        A --> W
+    end
+    subgraph CROSS["两层横切能力"]
         OR[Orchestration]
         MEM[Project Memory]
     end
-    P[Protocol Layer] --> S[Skill Layer]
-    S --> A[Agent Adapter Layer]
-    S --> T[Task Management]
-    S --> E[Evidence & Review]
-    T --> W[Workspace Layer]
-    E --> W
-    A --> W
     W --> GH[(GitHub<br/>事实中心)]
     W --> FS[(飞书<br/>中文协作)]
     OR -.协调.-> S
+    OR -.协调.-> T
     MEM -.上下文.-> S
+    MEM -.上下文.-> OR
 ```
 
-详细设计见 `docs/architecture/system-design.md`。
+详细设计见 `docs/architecture/system-design.md`；术语规范见 `docs/decisions/PM-DECISIONS-PHASE0.md` §4。
 
 ## 4. 目录结构
 
@@ -60,9 +73,17 @@ AgentMesh/
 ├── ROADMAP.md                    # Phase 0–5 发展路线
 ├── CHANGELOG.md                  # 变更记录
 ├── LICENSE                       # 许可（草案，待 PM 确认）
-├── DESIGN_TASK_ACK.md            # 任务回执
-├── PHASE0_HANDOVER.md            # 完工交接
-├── OPEN_ISSUES.md                # 未解决问题与待 PM 决策事项
+├── DESIGN_TASK_ACK.md            # 历史回执（Phase 0 初版，见 reports/phase0 规范版）
+├── PHASE0_HANDOVER.md            # 完工交接（审查修订版）
+├── OPEN_ISSUES.md                # 未解决问题（已裁决项保留指针）
+│
+├── tasks/
+│   └── phase0/
+│       └── PHASE0_DESIGN_TASK.md # D01–D08 完整设计任务书
+├── reports/
+│   └── phase0/
+│       ├── DESIGN_TASK_ACK.md    # 正式接单回执（规范位置）
+│       └── PHASE0_REVIEW_REPORT.md # 审查报告
 │
 ├── docs/
 │   ├── product/
@@ -84,7 +105,8 @@ AgentMesh/
 │       ├── ADR-0001.md           # Hybrid 协作模式
 │       ├── ADR-0002.md           # GitHub 事实中心
 │       ├── ADR-0003.md           # Modular Skills
-│       └── ADR-0004.md           # GitHub + 飞书工作空间
+│       ├── ADR-0004.md           # GitHub + 飞书工作空间
+│       └── PM-DECISIONS-PHASE0.md # 九项已生效 PM 决策
 │
 ├── skills/
 │   ├── pm/SKILL.md               # PM Skill 设计稿
@@ -120,6 +142,9 @@ AgentMesh/
 | 安全与权限 | `docs/architecture/security-model.md` |
 | MVP 规划 | `docs/product/MVP-plan.md` |
 | 架构决策 | `docs/decisions/ADR-0001.md` ~ `ADR-0004.md` |
+| PM 正式决策 | `docs/decisions/PM-DECISIONS-PHASE0.md` |
+| 设计任务书 / 正式回执 | `tasks/phase0/PHASE0_DESIGN_TASK.md`、`reports/phase0/DESIGN_TASK_ACK.md` |
+| 审查报告 | `reports/phase0/PHASE0_REVIEW_REPORT.md` |
 | 未完成事项 | `OPEN_ISSUES.md`、`PHASE0_HANDOVER.md` |
 
 ## 6. 接入等级速览
@@ -137,7 +162,7 @@ Phase 0 设计基线 → Phase 1 Skill MVP → Phase 2 协议验证与工具化 
 
 ## 8. 阅读提示
 
-- 所有文档均为 **Phase 0 设计稿**，描述的是目标设计，不是已实现能力。
-- 飞书 API 细节、平台能力等标注为**设计假设**，接入前须核实。
-- 未解决问题见 `OPEN_ISSUES.md`；交接与自检见 `PHASE0_HANDOVER.md`。
-- 本阶段未初始化 Git、未推送远程、未连接真实飞书。
+- 所有文档均为 **Phase 0 设计基线（审查修订稿）**，描述的是目标设计，不是已实现能力。
+- 飞书 API 细节、平台能力等标注为**设计假设，尚未实测**；Phase 2 接入前须核对官方文档并完成沙箱验证（DEC-P0-09）。
+- 已裁决事项见 `docs/decisions/PM-DECISIONS-PHASE0.md`；未解决事项见 `OPEN_ISSUES.md`；交接与自检见 `PHASE0_HANDOVER.md`。
+- 仓库已初始化 Git 并推送至 GitHub；本阶段**未连接真实飞书、未写业务代码、未部署生产环境**。
