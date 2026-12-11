@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D02-A |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 相关决策 | ADR-0001（Hybrid）、ADR-0002（GitHub 事实中心）、ADR-0003（Modular Skills）、ADR-0004（双 Workspace） |
 | 文档性质 | 系统架构设计文档，不含实现代码 |
 
@@ -36,9 +36,14 @@
 
 ---
 
-## 2. 八层逻辑架构
+## 2. 八个逻辑模块
 
-> 说明：任务书的验收标准中出现“六层架构”表述，本设计按 D02 要求展开为**八个逻辑模块**；其中 Protocol、Skill、Agent Adapter、Workspace、Task Management、Evidence & Review 构成**六层主运行栈**，Orchestration 与 Project Memory 为**两层横切能力**。两者不冲突，本设计以八模块为准。
+> **统一表述（PM 已确认，见 `docs/decisions/PM-DECISIONS-PHASE0.md` §4）**：AgentMesh 采用**八个逻辑模块，其中六层构成主运行栈，两层提供横切能力**。
+>
+> - 六层主运行栈：Protocol Layer、Skill Layer、Agent Adapter Layer、Workspace Layer、Task Management Layer、Evidence & Review Layer。
+> - 两层横切能力：Orchestration、Project Memory。
+>
+> 该表述为全仓库统一术语，替代早期草稿中“六层架构 / 八层架构”的分散说法；不改变 ADR-0001~0004 的任何决策内容。
 
 ```mermaid
 flowchart TB
@@ -225,14 +230,15 @@ flowchart TB
 3. 不实现全自动跨 Agent API 互通（Phase 0/1）。
 4. 不在 Workspace 层做无控制双向同步。
 5. 不把未来 Provider / Dispatcher / Memory Skill 写成已实现模块；它们在本设计中仅为扩展点或后续阶段规划。
-6. 不初始化 Git 仓库、不推送远程、不连接真实飞书。
+6. 不连接真实飞书、不写业务代码、不实现 API。（仓库治理说明：AgentMesh 仓库已初始化并推送到 GitHub，本条仅约束架构设计范围，不再表示仓库未初始化。）
 
 ---
 
-## 8. 开放问题
+## 8. 剩余开放问题
 
-1. Orchestration 层在 Phase 1 是否需要独立实现，还是由 PM Skill 承担基础编排职责？（建议：Phase 1 由 PM Skill 承担最小编排，独立 Orchestration 在 Phase 3 引入。）
-2. Project Memory 的持久化是否完全落在 GitHub，还是引入独立存储？（建议：Phase 1 落 GitHub，后续评估。）
-3. “六层主栈 + 两层横切”的表述是否需要在 ADR 中补记，以避免审查歧义？
+1. Orchestration 层在 Phase 1 是否需要独立实现，还是由 PM Skill 承担基础编排职责？（建议：Phase 1 由 PM Skill 承担最小编排，独立 Orchestration 在 Phase 3 引入。见 `OPEN_ISSUES.md` OI-A01。）
+2. Project Memory 的持久化是否完全落在 GitHub，还是引入独立存储？（建议：Phase 1 落 GitHub，后续评估。见 OI-A02。）
 
-> 详见 `OPEN_ISSUES.md`。以上均为待决事项，不代表已实现能力。
+> 原第 3 项“六层主栈 + 两层横切表述是否补记”已由 PM 统一为“八个逻辑模块”术语（见 `PM-DECISIONS-PHASE0.md` §4），不再作为开放问题。
+>
+> 其余事项详见 `OPEN_ISSUES.md`，均为待决事项，不代表已实现能力。

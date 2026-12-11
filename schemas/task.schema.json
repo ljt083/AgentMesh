@@ -2,13 +2,14 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "urn:agentmesh:schemas:1.0:task.schema.json",
   "title": "Task Protocol (design draft)",
-  "description": "Task creation message. Acceptance criteria and evidence requirement must be non-empty. R2/R3 tasks require an authorization reference (if/then encodes design intent; enforcement is also stated in protocol-spec.md).",
+  "description": "Task creation message. Acceptance criteria and evidence requirement must be non-empty. R2/R3 tasks require a NON-EMPTY authorization reference: the if/then narrows authorization_ref to string+minLength 1, so null and empty string are rejected by Draft-07 instances (verified by tests/schema_check.py). R0/R1 may omit it.",
   "allOf": [
     { "$ref": "envelope.schema.json" },
     {
       "type": "object",
       "properties": {
         "message_type": { "const": "TASK" },
+        "role": { "const": "PM" },
         "payload": {
           "type": "object",
           "required": [
@@ -52,16 +53,23 @@
               "items": { "$ref": "common.schema.json#/definitions/TaskId" }
             },
             "risk_level": { "$ref": "common.schema.json#/definitions/RiskLevel" },
-            "authorization_ref": { "type": ["string", "null"] },
+            "authorization_ref": {
+              "type": ["string", "null"],
+              "description": "R2/R3: MUST be a non-empty authorization reference id (enforced by the if/then below, which narrows type to string + minLength 1; null and empty string are rejected). R0/R1: may be omitted or explicitly null."
+            },
             "due_at": { "$ref": "common.schema.json#/definitions/IsoDateTime" }
           },
           "if": {
             "properties": {
               "risk_level": { "enum": ["R2", "R3"] }
-            }
+            },
+            "required": ["risk_level"]
           },
           "then": {
-            "required": ["authorization_ref"]
+            "required": ["authorization_ref"],
+            "properties": {
+              "authorization_ref": { "type": "string", "minLength": 1 }
+            }
           }
         }
       }

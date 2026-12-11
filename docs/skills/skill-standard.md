@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D04-A |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 相关决策 | ADR-0003（Modular Skills） |
 | 相关文档 | protocol-spec.md、task-lifecycle.md、agent-adapter.md、security-model.md |
 | 文档性质 | Skill 设计规范，不含运行代码 |
@@ -133,6 +133,10 @@ skills/<role>/
 3. Reviewer Skill 不得亲自执行被验收的任务；发现职责冲突须声明并回避。
 4. 任何 Skill 不得绕过 R2/R3 授权。
 5. 任何 Skill 不得伪造证据或状态转换。
+6. **不得验收自己执行的任务**（DEC-P0-01）：PM 与 Reviewer 可由同一 Agent 承担，但**MVP 中 Executor 与 Reviewer 必须分离**；兼任时须以对应 `role` 分别发送协议消息并保留独立验收记录。
+7. 任何 Agent 不得触发全局紧急停止（DEC-P0-03）：仅可报告风险并暂停自身相关操作。
+
+**R2/R3 人类参与（DEC-P0-01 / 05 / 06）**：R2/R3 的最终授权或复核须有人类参与；R2 授权最长 24 小时、按单任务 / 单操作 / 单资源；R3 高影响操作须双人批准（项目管理员 + 安全负责人）。
 
 ---
 

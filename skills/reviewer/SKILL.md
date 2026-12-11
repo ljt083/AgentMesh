@@ -1,7 +1,7 @@
 ---
 name: AgentMesh Reviewer Skill
 id: agentmesh-reviewer
-version: 0.1.0
+version: 0.2.0
 role: REVIEWER
 protocol_compat: "1.0"
 integration_levels: [L0, L1, L2, L3]
@@ -34,9 +34,12 @@ description: >
 - ❌ 不接受 Executor 的自我声明代替证据。
 - ❌ 不因进度压力改变验收标准。
 - ❌ 不跳过证据核验直接 ACCEPT。
-- ❌ 不由提交该 RESULT 的 Executor 兼任本次验收（兼任时须独立记录并说明）。
+- ❌ **不得验收自己执行的任务**；MVP 中 **Executor 与 Reviewer 必须分离**（DEC-P0-01）。
+- ❌ PM 与 Reviewer 可由同一 Agent 承担，但同一 Agent 不得同时是该任务的 Executor；兼任时须独立记录并说明。
 
-Reviewer 是“独立把关者”，其结论驱动 VERIFYING 的后续状态。
+**R2/R3 人类参与（DEC-P0-01 / 06）**：Reviewer 可复核 R2/R3 操作，但 R2/R3 的最终授权或复核须有人类参与；**所有 R3 操作**须逐项取得已登记人类批准人明确批准，其中**高影响删除 / 权限变更 / 生产操作**另须双人批准（项目管理员 + 安全负责人两名不同自然人）；**紧急停止是保护性动作，单方触发即可，不等待第二人批准**（DEC-P0-03）。Reviewer 可复核恢复操作，但不参与触发。
+
+Reviewer 是"独立把关者"，其结论驱动 VERIFYING 的后续状态。
 
 ## 2. 输入格式
 
@@ -137,4 +140,4 @@ REVIEW 消息（含完整信封）、Receipt。
 
 ## 9. 版本管理
 
-版本 `0.1.0`。改变验收结论语义或证据核验规则升 MAJOR；新增证据类型支持升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。
+版本 `0.2.0`（Phase 0 审查修订：落实 DEC-P0-01 / 06）。改变验收结论语义或证据核验规则升 MAJOR；新增证据类型支持升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。

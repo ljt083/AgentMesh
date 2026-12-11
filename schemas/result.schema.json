@@ -2,16 +2,17 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "urn:agentmesh:schemas:1.0:result.schema.json",
   "title": "Result Protocol (design draft)",
-  "description": "Result submission. evidence_refs must be non-empty; self_check.claim may only be SUBMITTED_FOR_REVIEW. Executor must not claim ACCEPTED.",
+  "description": "Result submission. Only the EXECUTOR role may send RESULT (envelope.role const). evidence_refs must be non-empty; self_check.claim may only be SUBMITTED_FOR_REVIEW. Rework linkage is enforced by a Draft-07 if/then: revision_of is REQUIRED when rework_mode is SAME_TASK_REVISION or NEW_TASK_REFERENCE, and is null/omitted for INITIAL. Legal state transitions remain a runtime protocol rule and are NOT encoded in this schema.",
   "allOf": [
     { "$ref": "envelope.schema.json" },
     {
       "type": "object",
       "properties": {
         "message_type": { "const": "RESULT" },
+        "role": { "const": "EXECUTOR" },
         "payload": {
           "type": "object",
-          "required": ["deliverable_refs", "evidence_refs", "self_check"],
+          "required": ["deliverable_refs", "evidence_refs", "self_check", "rework_mode"],
           "properties": {
             "deliverable_refs": {
               "type": "array",
@@ -40,9 +41,26 @@
                 }
               }
             },
+            "rework_mode": {
+              "type": "string",
+              "enum": ["INITIAL", "SAME_TASK_REVISION", "NEW_TASK_REFERENCE"],
+              "description": "INITIAL = first submission. SAME_TASK_REVISION = rework in the same task (envelope.revision increments; revision_of points to the previous round). NEW_TASK_REFERENCE = rework delivered as a new task (new task_id; revision_of points to the original task). These two rework modes are unified here; both require revision_of."
+            },
             "revision_of": {
               "type": ["string", "null"],
-              "description": "Required when this is a rework submission; points to original task or previous revision."
+              "description": "REQUIRED when rework_mode is SAME_TASK_REVISION or NEW_TASK_REFERENCE (enforced by the if/then below, which narrows it to a full TaskId via $ref: common.schema.json#/definitions/TaskId — pattern ^T-[0-9]{4}-[0-9]{4}$ is therefore actually enforced on rework). Null/omitted for INITIAL."
+            }
+          },
+          "if": {
+            "properties": {
+              "rework_mode": { "enum": ["SAME_TASK_REVISION", "NEW_TASK_REFERENCE"] }
+            },
+            "required": ["rework_mode"]
+          },
+          "then": {
+            "required": ["revision_of"],
+            "properties": {
+              "revision_of": { "$ref": "common.schema.json#/definitions/TaskId" }
             }
           }
         }

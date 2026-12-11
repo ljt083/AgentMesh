@@ -9,6 +9,7 @@
       "type": "object",
       "properties": {
         "message_type": { "const": "PROGRESS" },
+        "role": { "const": "EXECUTOR" },
         "payload": {
           "type": "object",
           "required": ["state", "summary"],

@@ -1,15 +1,24 @@
-# DESIGN_TASK_ACK.md — 设计任务回执
+# DESIGN_TASK_ACK.md — 设计任务回执（历史文件）
+
+> **规范位置提示**：本文件是 Phase 0 初期的历史回执，保留作为历史依据，不再作为规范回执使用。
+>
+> **正式回执（唯一规范位置）**：`reports/phase0/DESIGN_TASK_ACK.md`（AM-BOOTSTRAP-001 接单回执）。
+>
+> 保留原因：满足"不删除历史设计依据"约束；历史时间与状态如实标注如下。如两者表述冲突，以 `reports/phase0/DESIGN_TASK_ACK.md` 为准。
+>
+> **过期表述提示**：下文"未初始化 Git / 未推送远程 / 不创建 GitHub 仓库"等为 2026-12-10 当时的历史事实描述；此后 AM-BOOTSTRAP-001 已创建仓库并完成推送，当前状态以 README 与 `reports/phase0/DESIGN_TASK_ACK.md` 为准。历史文本不作删除，以免破坏可追溯性。
 
 | 项目 | 内容 |
 | --- | --- |
-| 文档类型 | 任务回执（Task Acknowledgement） |
+| 文档类型 | 任务回执（Task Acknowledgement，**历史版本**） |
 | 项目 | AgentMesh |
 | 阶段 | Phase 0 — Product & Architecture Design |
 | 任务负责人 / 验收负责人 | ChatGPT（产品经理、系统架构师） |
 | 执行负责人 | WorkBuddy |
-| 回执日期 | 2026-12-10 |
-| 回执状态 | 已接受（Accepted） |
+| 回执日期 | 2026-12-10（历史） |
+| 回执状态 | 已接受（Accepted，历史状态） |
 | 对应任务书 | 《WorkBuddy 设计阶段执行任务书》D01–D08 |
+| 现行规范回执 | `reports/phase0/DESIGN_TASK_ACK.md` |
 
 ---
 
@@ -20,7 +29,7 @@
 | 编号 | 任务 | 是否接受 | 备注 |
 | --- | --- | --- | --- |
 | D01 | 产品需求分析 | 接受 | 输出 PRD.md，覆盖 10 项必需内容与 3 类场景 |
-| D02 | 系统总体架构 | 接受 | 输出 system-design.md、agent-adapter.md，含八层架构与 L0–L3 接入等级 |
+| D02 | 系统总体架构 | 接受 | 输出 system-design.md、agent-adapter.md，含八个逻辑模块（六层主运行栈 + 两层横切能力）与 L0–L3 接入等级 |
 | D03 | AgentMesh Protocol | 接受 | 输出 protocol-spec.md、task-lifecycle.md、evidence-spec.md 与 schemas/ |
 | D04 | Modular Skill 标准 | 接受 | 输出 skill-standard.md 与 PM/Executor/Reviewer 三个 SKILL.md |
 | D05 | Workspace 双平台设计 | 接受 | 输出 workspace-design.md、feishu-integration.md |

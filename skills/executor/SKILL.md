@@ -1,7 +1,7 @@
 ---
 name: AgentMesh Executor Skill
 id: agentmesh-executor
-version: 0.1.0
+version: 0.2.0
 role: EXECUTOR
 protocol_compat: "1.0"
 integration_levels: [L0, L1, L2, L3]
@@ -33,7 +33,9 @@ description: >
 - ❌ 不得自行修改验收标准。
 - ❌ 不得伪造证据或引用不存在的材料。
 - ❌ 不得代替 PM 派发任务或代替 Reviewer 验收。
-- ❌ 不得绕过 R2/R3 授权。
+- ❌ **MVP 中 Executor 与 Reviewer 必须分离**（DEC-P0-01）；不得验收自己执行的任务。
+- ❌ 不得绕过 R2/R3 授权；R2 按单任务 / 单操作 / 单资源、最长 24 小时授权，超期或范围变化须重新授权（DEC-P0-05）。
+- ✅ 发现风险时可报告风险并**暂停自身相关操作**，但不得触发全局停止（DEC-P0-03）。
 
 ## 2. 输入格式
 
@@ -140,4 +142,4 @@ ACKNOWLEDGEMENT、PROGRESS、RESULT（均含完整信封）、Receipt。
 
 ## 9. 版本管理
 
-版本 `0.1.0`。改变提交结构或职责边界升 MAJOR；新增证据类型支持升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。
+版本 `0.2.0`（Phase 0 审查修订：落实 DEC-P0-01 / 03 / 05）。改变提交结构或职责边界升 MAJOR；新增证据类型支持升 MINOR；文案修订升 PATCH。同步更新 `CHANGELOG.md`。

@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D03-C |
 | 版本 | v1.0（设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 依赖 | protocol-spec.md（D03-A）、task-lifecycle.md（D03-B） |
 | 文档性质 | 证据规范设计稿，不含运行代码 |
 
@@ -169,7 +169,7 @@ flowchart TD
 
 - 证据随任务一起归档于 GitHub（ADR-0002）；飞书文档证据须在 GitHub 登记链接与版本快照。
 - 终态任务的证据不可删除；更正通过 `supersedes` 新增版本。
-- 敏感证据按 `sensitivity` 控制可见性；`CONFIDENTIAL` 类仅授权角色可见。
+- 敏感证据按 `sensitivity` 控制可见性；`CONFIDENTIAL` 类须双权限取严（AgentMesh ∧ 平台，取更严格者），仅授权角色可见，默认不复制正文（DEC-P0-04）。
 - 外部链接失效时，Reviewer 应记录失效时间并要求补充快照或替代证据。
 
 ---
@@ -196,11 +196,14 @@ flowchart TD
 
 ---
 
-## 10. 开放问题
+## 10. 机密证据访问控制（DEC-P0-04，已生效）
 
-1. 对外部链接是否强制要求快照（防链接失效）？建议 R2/R3 强制。
-2. `CONFIDENTIAL` 证据的可见性由平台权限还是 AgentMesh 授权控制？需在 D06 对齐。
-3. 哈希校验是必填还是仅推荐？建议 MVP 推荐、Phase 2 对 R3 强制。
-4. 人工证明（ATTESTATION）是否需要第二人复核？
+`CONFIDENTIAL` 证据的访问须**同时满足 AgentMesh 内部授权与 GitHub / 飞书平台权限，取更严格者**（逻辑"与"，任一不满足即拒绝）。未经授权**不得复制或转存机密正文**；`CONFIDENTIAL` 证据默认只存引用与摘要，复制 / 转存须显式授权并留痕。平台侧权限收紧时，派生副本同步失效（与 `docs/architecture/security-model.md` §4.3 一致）。
 
-> 详见 `OPEN_ISSUES.md`。本规范为设计稿，未实现校验器。
+## 11. 剩余开放问题
+
+1. 对外部链接是否强制要求快照（防链接失效）？（OI-E01，P1，建议 R2/R3 强制）
+2. 哈希校验是必填还是仅推荐？（OI-E03，P1，建议 MVP 推荐、Phase 2 对 R3 强制）
+3. 人工证明（ATTESTATION）是否需要第二人复核？（OI-E04，P1）
+
+> 原问题"CONFIDENTIAL 可见性控制"已由 DEC-P0-04 裁决，见 `docs/decisions/PM-DECISIONS-PHASE0.md`。详见 `OPEN_ISSUES.md`。本规范为设计稿，未实现校验器。

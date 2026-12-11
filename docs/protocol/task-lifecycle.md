@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D03-B |
 | 版本 | v1.0（设计稿） |
-| 状态 | 待 PM 审查 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结） |
 | 依赖 | protocol-spec.md（D03-A）、evidence-spec.md（D03-C） |
 | 文档性质 | 状态机设计稿，不含运行代码 |
 
@@ -134,11 +134,12 @@ stateDiagram-v2
 
 1. 只有 Reviewer 可在 VERIFYING 阶段产生 `REVISION_REQUIRED`。
 2. 返工必须携带 `revision_of` 指向原任务 ID 或上一轮提交标识。
-3. 返工可以两种形态：
-   - **同任务新一轮**：保留 `task_id`，`revision` 递增，携带上一轮验收意见；
-   - **新任务**：新 `task_id`，`revision_of` 指向原 `task_id`，继承验收标准与失败项。
-4. 返工不得删除原任务的历史与证据；原提交与验收意见必须保留。
-5. 多次返工形成链条，可追溯每一轮失败原因与改进。
+3. 返工统一为两种形态，由协议字段 `rework_mode` 显式标识：
+   - **`SAME_TASK_REVISION`（同任务新一轮）**：保留 `task_id`，信封 `revision` 递增，`revision_of` 指向上一轮提交，携带上一轮验收意见；
+   - **`NEW_TASK_REFERENCE`（新任务）**：使用新 `task_id`，`revision_of` 指向原 `task_id`，继承验收标准与失败项。
+4. **约束强度（已按 ChatGPT 审查意见校准）**：`revision_of` 的条件必填已由 Draft-07 `if/then` 在 `result.schema.json`（`rework_mode ∈ {SAME_TASK_REVISION, NEW_TASK_REFERENCE}` 时必填）与 `review.schema.json`（`decision=REVISION_REQUIRED` 时必填）中**可执行地强制**；不再仅以文字描述替代 Schema 约束。注意：Schema 只校验字段存在与类型，**"revision_of 必须指向真实存在的原任务"属于运行时引用完整性校验**，不由 JSON Schema 表达，列入技术验证门 VG-02。
+5. 返工不得删除原任务的历史与证据；原提交与验收意见必须保留。
+6. 多次返工形成链条，可追溯每一轮失败原因与改进；默认上限 3 轮（DEC-P0-02）。
 
 ### 6.2 返工流程图
 
@@ -146,8 +147,8 @@ stateDiagram-v2
 flowchart LR
     A[VERIFYING] -->|REVISION_REQUIRED| B[原任务保留验收意见]
     B --> C{返工形态}
-    C -->|同任务新一轮| D[revision+1\nrevision_of=上轮]
-    C -->|新任务| E[新 task_id\nrevision_of=原任务]
+    C -->|SAME_TASK_REVISION| D[同 task_id\nrevision+1\nrevision_of=上轮]
+    C -->|NEW_TASK_REFERENCE| E[新 task_id\nrevision_of=原任务]
     D --> F[READY→DISPATCHED→…→SUBMITTED]
     E --> F
     F --> G[VERIFYING]
@@ -180,15 +181,25 @@ flowchart LR
 | 给出验收结论 | ❌ | ❌ | ✅ |
 | 发起返工（基于结论） | ✅ | ❌ | ❌ |
 
-> 兼任例外：若同一 Agent 承担多角色（见 PRD 第 12 节待决事项），仍须在协议消息中分别以对应 `role` 发送，并保留独立验收记录。
+> **角色兼任规则（DEC-P0-01，已生效）**：PM 与 Reviewer 可由同一 Agent 承担，但**不得验收自己执行的任务**；MVP 中 **Executor 与 Reviewer 必须分离**。兼任时协议消息仍须分别以对应 `role` 发送，并保留独立验收记录。R2/R3 的最终授权或复核须有人类参与。
 
 ---
 
-## 9. 开放问题
+## 9. 返工轮次上限（DEC-P0-02，已生效）
 
-1. `DISPATCHED → READY` 的超时阈值由谁设定、默认值多少？
-2. 同一任务允许多少轮返工是否需要上限（防止无限返工）？
-3. 终态任务需要保留多久、是否需压缩归档策略？
-4. 紧急停止（转 CANCELLED）是否允许非 PM 角色在 R3 场景触发？
+1. 同一任务（含 `revision_of` 链）**默认最多 3 轮返工**。
+2. 第 3 轮后若仍未 ACCEPTED，状态置 `BLOCKED` 并升级 PM 裁决，**不自动失败、不自动转 REJECTED**。
+3. PM 可书面批准延长返工轮次，延长记录与任务绑定。
 
-> 详见 `OPEN_ISSUES.md`。状态机为设计稿，尚未实现。
+## 10. 紧急停止触发权限（DEC-P0-03，已生效）
+
+- **人类项目管理员或安全负责人**可触发全局 / 平台 / 项目级紧急停止（转 CANCELLED）。
+- **任何 Agent 均可报告风险并暂停自身相关操作**，但不得触发全局停止；风险报告须登记审计并通知 PM。
+- 停止后的复审与恢复按 DEC-P0-07（双负责人共同复审、1 个工作日内记录、恢复须重新批准）。
+
+## 11. 剩余开放问题
+
+1. `DISPATCHED → READY` 的超时阈值由谁设定、默认值多少？（OI-T05，P1）
+2. 终态任务需要保留多久、是否需压缩归档策略？（OI-T07，P1）
+
+> 原问题"返工上限"与"紧急停止触发角色"已由 DEC-P0-02 / DEC-P0-03 裁决，见 `docs/decisions/PM-DECISIONS-PHASE0.md`。详见 `OPEN_ISSUES.md`。状态机为设计稿，尚未实现。

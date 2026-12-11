@@ -6,6 +6,59 @@
 
 _暂无_
 
+## [0.2.2] — 2026-12-11 — ChatGPT 第二轮复审意见修订（PR #1 评论 7611902129）
+
+### Changed（修订）
+
+- **R3 双人批准边界恢复**：撤回 0.2.1 的"所有 R3 一律双人（含紧急停止）"扩大解释，恢复原始裁决——所有 R3 逐项人类批准；双人批准仅限高影响删除 / 权限变更 / 生产操作；紧急停止为保护性动作，单方触发即可；恢复另行批准（涉高影响变更时双人）。同步 PM-DECISIONS、security-model §4.2/§8/§9、pm/reviewer SKILL。
+- **授权引用空值漏洞（安全加固）**：`task.schema.json` 的 R2/R3 `then` 增加 `authorization_ref` 非空字符串约束（`type:string + minLength:1`），null / 空字符串 / 缺失均被真实实例验证拒绝。
+- **revision_of 描述一致性**：`result.schema.json` 返工分支 `$ref` 到 TaskId 定义（pattern 真正执行），描述与约束一致。
+- **Schema 检查器升级**：`tests/schema_check.py` 从文本锚点搜索升级为纯 Python Draft-07 子集**真实实例验证器**——10 正例 + 14 反例 + 46 处 $ref 解析 + 回归测试（移除约束→FAIL），证明错误输入确实过不了关。诚实声明为设计期子集求值器，ajv 认证仍属 VG-02。
+- **review 返工意见加固**：REVISION_REQUIRED 时 `comments` 强制非空、`revision_of` 强制 TaskId 格式（由负例暴露的缺口）。
+- **审查报告**：统计口径修正为 R2=+450/-183（`git diff c1f3447..52509560 --stat`），新增 R3 轮次与逐项证据。
+
+### Notes
+
+- 本版本不改变四项 ADR；基线未冻结，等待 ChatGPT 复审。
+
+## [0.2.1] — 2026-12-11 — ChatGPT 审查意见修订（PR #1 评论 7609115141）
+
+### Changed（修订）
+
+- **R3 双人批准范围**：PM-DECISIONS DEC-P0-06 追加适用范围澄清，`security-model.md` §4.2/§9 与 pm/reviewer SKILL 统一为"所有 R3 操作双人逐项批准"，不缩窄为高影响三类。
+- **协议 Schema 角色约束**：5 个协议 Schema 新增 `role` const（TASK=PM、ACK/PROGRESS/RESULT=EXECUTOR、REVIEW=REVIEWER），`protocol-spec.md` 新增 §4.0 角色约束表。
+- **返工条件必填**：`result.schema.json` / `review.schema.json` 用 Draft-07 `if/then` 强制 `revision_of` 条件必填，统一两种返工模式（`rework_mode`），不再仅靠文字描述。
+- **$ref 检查器**：`tests/schema_check.py` 重写为递归解析文件 + JSON Pointer，覆盖 envelope，未知引用非零退出；新增角色/条件约束校验与负向测试。
+- **文档状态**：D01–D08 文档头统一为"Phase 0 审查修订稿，待最终验收（基线未冻结）"。
+- **审查报告**：`PHASE0_REVIEW_REPORT.md` 重写，区分 R1/R2 两轮、逐项记录六项意见证据，所有结论标注为执行方自检。
+
+### Notes
+
+- 本版本继续在 `phase0/design-review` 分支，提交新 Commit 至 PR #1，**不自行合并**，等待 ChatGPT 复审。
+- PATCH 级修订：措辞、约束强度校准与状态同步，未改变已确认 ADR 与九项决策实质。
+
+## [0.2.0] — 2026-12-11 — Phase 0 正式设计审查与基线完善（AM-P0-REVIEW-001）
+
+### Added（新增）
+
+- `docs/decisions/PM-DECISIONS-PHASE0.md`：九项已生效 PM 决策记录（DEC-P0-01~09）。
+- `reports/phase0/PHASE0_REVIEW_REPORT.md`：审查报告（修改清单、决策落实、一致性检查、自检）。
+- `tasks/phase0/PHASE0_DESIGN_TASK.md`、`reports/phase0/DESIGN_TASK_ACK.md`：D01–D08 任务书与正式接单回执。
+
+### Changed（修订）
+
+- 落实九项 PM 决策到 D01–D08：角色兼任与验收独立性、3 轮返工上限、紧急停止权限、机密双权限取严、R2 24 小时授权、R3 双人批准、停止后复审恢复、MVP 强制 L1 验证、飞书 API 暂不冻结。
+- 统一架构术语为"八个逻辑模块（六层主运行栈 + 两层横切能力）"，涉及 README、system-design、MVP-plan、架构图与历史回执。
+- `OPEN_ISSUES.md` v0.2：九项已裁决事项移入"已裁决"区并指向决策文件；未解决事项保留责任人、影响与验证阶段；新增技术验证门 VG-01~03。
+- 根目录 `DESIGN_TASK_ACK.md` 标记为历史文件，规范位置改为 `reports/phase0/DESIGN_TASK_ACK.md`。
+- 修正 README / PHASE0_HANDOVER / security-model 中关于"未初始化 Git / 未推送远程"的过期描述。
+- 三个 `SKILL.md` 版本由 0.1.0 升至 0.2.0，落实决策边界。
+
+### Notes
+
+- 本版本在工作分支 `phase0/design-review` 提交 PR 至 main，**不自行合并**，等待 ChatGPT 独立审查。
+- 提交不等于验收通过；基线冻结以 ChatGPT 审查结论为准。
+
 ## [0.1.0] — 2026-12-10 — Phase 0 设计基线初稿
 
 ### Added（新增）
