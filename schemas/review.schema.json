@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "urn:agentmesh:schemas:1.0:review.schema.json",
   "title": "Review Protocol (design draft)",
-  "description": "Review decision. Only the REVIEWER role may produce this message (envelope.role const). ACCEPT requires all criteria PASS. REVISION_REQUIRED / REJECT require comments, and REVISION_REQUIRED additionally requires revision_of to link back to the reworked task (Draft-07 if/then), unifying same-task revision and new-task reference rework modes. The Executor of the submitted RESULT must not be the Reviewer (runtime rule, see task-lifecycle.md).",
+  "description": "Review decision. Only the REVIEWER role may produce this message (envelope.role const). ACCEPT requires all criteria PASS. REVISION_REQUIRED / REJECT require comments; REVISION_REQUIRED additionally requires a NON-EMPTY comments string and a TaskId-format revision_of via Draft-07 if/then (verified by tests/schema_check.py negative instances), unifying same-task revision and new-task reference rework modes. The Executor of the submitted RESULT must not be the Reviewer (runtime rule, see task-lifecycle.md).",
   "allOf": [
     { "$ref": "envelope.schema.json" },
     {
@@ -59,7 +59,13 @@
                 "properties": { "decision": { "const": "REVISION_REQUIRED" } },
                 "required": ["decision"]
               },
-              "then": { "required": ["revision_of", "comments"] }
+              "then": {
+                "required": ["revision_of", "comments"],
+                "properties": {
+                  "revision_of": { "$ref": "common.schema.json#/definitions/TaskId" },
+                  "comments": { "type": "string", "minLength": 1 }
+                }
+              }
             }
           ]
         }

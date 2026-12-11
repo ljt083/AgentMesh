@@ -6,6 +6,21 @@
 
 _暂无_
 
+## [0.2.2] — 2026-12-11 — ChatGPT 第二轮复审意见修订（PR #1 评论 7611902129）
+
+### Changed（修订）
+
+- **R3 双人批准边界恢复**：撤回 0.2.1 的"所有 R3 一律双人（含紧急停止）"扩大解释，恢复原始裁决——所有 R3 逐项人类批准；双人批准仅限高影响删除 / 权限变更 / 生产操作；紧急停止为保护性动作，单方触发即可；恢复另行批准（涉高影响变更时双人）。同步 PM-DECISIONS、security-model §4.2/§8/§9、pm/reviewer SKILL。
+- **授权引用空值漏洞（安全加固）**：`task.schema.json` 的 R2/R3 `then` 增加 `authorization_ref` 非空字符串约束（`type:string + minLength:1`），null / 空字符串 / 缺失均被真实实例验证拒绝。
+- **revision_of 描述一致性**：`result.schema.json` 返工分支 `$ref` 到 TaskId 定义（pattern 真正执行），描述与约束一致。
+- **Schema 检查器升级**：`tests/schema_check.py` 从文本锚点搜索升级为纯 Python Draft-07 子集**真实实例验证器**——10 正例 + 14 反例 + 46 处 $ref 解析 + 回归测试（移除约束→FAIL），证明错误输入确实过不了关。诚实声明为设计期子集求值器，ajv 认证仍属 VG-02。
+- **review 返工意见加固**：REVISION_REQUIRED 时 `comments` 强制非空、`revision_of` 强制 TaskId 格式（由负例暴露的缺口）。
+- **审查报告**：统计口径修正为 R2=+450/-183（`git diff c1f3447..52509560 --stat`），新增 R3 轮次与逐项证据。
+
+### Notes
+
+- 本版本不改变四项 ADR；基线未冻结，等待 ChatGPT 复审。
+
 ## [0.2.1] — 2026-12-11 — ChatGPT 审查意见修订（PR #1 评论 7609115141）
 
 ### Changed（修订）

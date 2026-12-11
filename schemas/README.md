@@ -4,7 +4,7 @@
 | --- | --- |
 | 适用协议版本 | `1.0` |
 | Schema 草稿版本 | JSON Schema Draft-07 |
-| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结）；已通过设计期结构检查，运行时校验器（ajv）尚未实测 |
+| 状态 | Phase 0 审查修订稿，待最终验收（基线未冻结）；已通过设计期结构检查 + 真实 Draft-07 子集实例验证，ajv 认证校验器尚未实测 |
 | 一致性来源 | `docs/protocol/protocol-spec.md`、`task-lifecycle.md`、`evidence-spec.md` |
 
 ## 1. 用途
@@ -15,7 +15,7 @@
 2. 作为后续校验工具化的输入；
 3. 让不同 Skill / Adapter 对同一消息结构达成一致理解。
 
-> **重要**：这些文件是设计稿。本阶段不编写运行代码、不实现运行时自动校验。`tests/schema_check.py` 是**设计期结构检查脚本**（语法 / `$ref` 解析 / 约束锚点），不是 JSON Schema 运行时校验器；真正的校验器实测（ajv）列为技术验证门 VG-02。
+> **重要**：这些文件是设计稿。本阶段不编写产品运行代码、不实现协议运行时校验器。`tests/schema_check.py` 是**设计期检查脚本**：先做语法 / `$ref` 解析，再用内置纯 Python Draft-07 子集求值器对具体消息实例做**真实验证**（角色绑定、授权引用非空、返工条件必填等），关键错误输入均被拒绝并有回归测试；但它不是 ajv 认证校验器，跨消息规则 / 状态机 / 引用完整性属技术验证门 VG-02。
 
 ## 2. 文件清单
 
@@ -58,18 +58,21 @@
 | R2/R3 需授权引用 | `task.schema.json` → `authorization_ref` 条件必填（文字规则 + 设计稿说明） |
 | 机密证据双权限取严 | `common.schema.json` → `Sensitivity` 枚举含 `CONFIDENTIAL`；`evidence.schema.json` → `sensitivity.description` 标注 DEC-P0-04 设计意图 |
 
-## 6. 检查结果（AM-P0-REVIEW-001 + ChatGPT 审查意见修订）
+## 6. 检查结果（AM-P0-REVIEW-001 + 两轮 ChatGPT 审查意见修订）
 
-执行 `python tests/schema_check.py`（设计期结构检查）：
+执行 `python tests/schema_check.py`（exit=0）：
 
 - **语法**：8 个 Schema 全部通过 JSON 语法解析。
-- **交叉引用**：全部 44 处 `$ref` 逐一解析——相对文件目标存在、JSON Pointer 能在目标文档中定位到真实节点；**不再对 `envelope.schema.json` 跳过**（其 11 处指向 `common.schema.json#/definitions/*` 的引用现均被验证）。未知引用形式（URL / URN / 缺失文件 / 非法指针）一律报错并使脚本以非零码退出，不静默通过。
-- **角色约束**：5 个协议 Schema 的 `role` const 与 `protocol-spec.md` §4.0 一一对应（PM/EXECUTOR/REVIEWER）。
-- **条件必填**：`result.schema.json`（返工两模式）与 `review.schema.json`（REVISION_REQUIRED）的 `revision_of` 条件必填由 Draft-07 `if/then` 表达并通过结构检查。
-- **业务规则锚点**：验收标准、证据强制、自检禁止 ACCEPTED、授权引用、机密级别等锚点均存在。
-- **负向测试**：注入一个未知 URL `$ref` 后脚本 exit=1 并报 `REF UNKNOWN`，证明未知引用不会被静默放过。
+- **交叉引用**：**46 处 `$ref`** 逐一解析——相对文件目标存在、JSON Pointer 能在目标文档中定位到真实节点，含 `envelope.schema.json` 及其 definitions 引用。未知引用形式（URL / URN / 缺失文件 / 非法指针）一律报错并以非零码退出，不静默通过。
+- **真实实例验证**：内置 Draft-07 子集求值器对 **24 个具体消息实例**执行验证——**10 正例全部接受 / 14 反例全部拒绝**：
+  - 角色绑定：错误角色（如 RESULT 由 REVIEWER 发）被拒；
+  - 授权引用：R2/R3 的 `authorization_ref` 为 null / 空字符串 / 缺失均被拒，合法非空引用通过；
+  - 返工条件：两种返工模式缺 `revision_of` 或格式错误被拒，合法 TaskId 通过；
+  - Review：REVISION_REQUIRED 缺 `revision_of` 或空 `comments` 被拒。
+- **业务规则锚点**：验收标准、证据强制、自检禁止 ACCEPTED、机密级别等锚点均存在（信息性；真实强制由实例验证覆盖）。
+- **回归测试**：临时移除 `task.schema.json` 的 `authorization_ref` 非空约束后重跑，相关反例变为"错误输入通过"、脚本 exit=1；还原后 PASS。证明检查器能真实检测约束退化，而非恒定 PASS。
 
-> **重要区分**：上述为**设计期语法 / 引用 / 约束结构检查**，通过不代表运行时业务规则校验通过。状态机合法转换、`revision_of` 指向真实任务的引用完整性、`if/then` 的运行时行为等需在 Phase 2 用 `ajv` 等校验器及集成测试实测（见技术验证门 VG-02）。
+> **重要区分**：上述为**设计期 Draft-07 子集求值**，非 ajv 认证校验器。状态机合法转换、`revision_of` 指向真实任务的引用完整性、跨消息规则等需在 Phase 2 用 ajv 及集成测试实测（VG-02）。本脚本目标不是显示绿色 PASS，而是**确保被编码的错误输入确实过不了关**（已用正反实例 + 回归测试证明）。
 
 ## 7. 已知限制（本阶段）
 

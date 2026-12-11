@@ -48,7 +48,7 @@
             },
             "revision_of": {
               "type": ["string", "null"],
-              "description": "REQUIRED when rework_mode is SAME_TASK_REVISION or NEW_TASK_REFERENCE (enforced by if/then below). Null/omitted for INITIAL. TaskId pattern applies when a value is provided."
+              "description": "REQUIRED when rework_mode is SAME_TASK_REVISION or NEW_TASK_REFERENCE (enforced by the if/then below, which narrows it to a full TaskId via $ref: common.schema.json#/definitions/TaskId — pattern ^T-[0-9]{4}-[0-9]{4}$ is therefore actually enforced on rework). Null/omitted for INITIAL."
             }
           },
           "if": {
@@ -60,7 +60,7 @@
           "then": {
             "required": ["revision_of"],
             "properties": {
-              "revision_of": { "type": "string", "minLength": 1 }
+              "revision_of": { "$ref": "common.schema.json#/definitions/TaskId" }
             }
           }
         }
