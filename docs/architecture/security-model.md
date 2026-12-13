@@ -3,8 +3,8 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档编号 | D06 |
-| 版本 | v0.2（Phase 0 设计基线已通过独立验收；冻结状态收口中） |
-| 状态 | Phase 0：设计基线已通过独立验收，PR #1 已合并并核验；正式基线冻结状态收口待最终复核（AM-P0-FREEZE-001）；Phase 1 未启动 |
+| 版本 | v0.2（Phase 0 设计基线已正式冻结；文档状态版本，不代表功能已实现） |
+| 状态 | Phase 0 设计基线已正式冻结；Phase 1 尚未启动（S1–S7 未启动）。 |
 | 相关文档 | system-design.md、agent-adapter.md、workspace-design.md、skill-standard.md、`docs/decisions/PM-DECISIONS-PHASE0.md` |
 | 文档性质 | 安全设计稿，不含实现代码 |
 | 已落实决策 | DEC-P0-01 / 03 / 04 / 05 / 06 / 07（见 PM-DECISIONS-PHASE0.md） |

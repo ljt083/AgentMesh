@@ -1,17 +1,17 @@
-# PHASE0_HANDOVER.md — Phase 0 交接文档（设计基线已验收 · 冻结状态收口版）
+# PHASE0_HANDOVER.md — Phase 0 交接文档（设计基线已正式冻结版）
 
 | 项目 | 内容 |
 | --- | --- |
 | 项目 | AgentMesh |
 | 仓库 | https://github.com/ljt083/AgentMesh |
-| 阶段 | Phase 0 — 设计基线已通过独立验收；正式冻结状态收口（AM-P0-FREEZE-001） |
+| 阶段 | Phase 0 — 设计基线已正式冻结（AM-P0-FREEZE-002）；Phase 1 尚未启动 |
 | 执行负责人 | WorkBuddy |
 | 任务负责人 / 最终验收人 | ChatGPT（产品经理、系统架构师） |
 | 初版交接日期 | 2026-12-10 |
 | 本版修订日期 | 2026-12-13 |
-| 交付状态 | **Phase 0 D01–D08 已通过 ChatGPT 独立设计验收（PR #1 评论 `7612791915`）；PR #1 已合并至 `main`（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`），合并内容已核验；正式基线冻结状态收口待最终复核** |
-| 工作分支 | 状态收口分支 `phase0/baseline-freeze-status` → `main`；设计分支 `phase0/design-review` 已合并 |
-| 重要声明 | **设计验收通过、PR 合并、正式基线冻结是三个不同状态。**本次仅做状态文档收口；冻结的最终确认待 ChatGPT 复核与项目负责人决定，Phase 1 未启动。 |
+| 交付状态 | **Phase 0 D01–D08 已通过 ChatGPT 独立设计验收（PR #1 评论 `7612791915`）；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）与状态收口 PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）均已合并并核验；Phase 0 设计基线已正式冻结；Phase 1 尚未启动** |
+| 工作分支 | 本次正式冻结状态同步分支 `phase0/final-freeze-status` → `main`（PR #3 待复核）；历史分支 `phase0/design-review`、`phase0/baseline-freeze-status` 均已合并 |
+| 重要声明 | **正式冻结只表示 Phase 0 设计基线定稿，不代表业务功能已实现或验证门已通过。**Phase 1 尚未启动，VG-01 / VG-02 / VG-03 均未完成。 |
 
 ---
 
@@ -22,7 +22,7 @@
 - 完成 D01–D08 全部设计文档，并在本轮审查中落实九项已生效 PM 决策。
 - 统一架构术语为"八个逻辑模块（六层主运行栈 + 两层横切能力）"。
 - 已修正初版中"未初始化 Git / 未推送远程"等过期描述（历史回执保留并标注历史状态）。
-- 全部文档标注为 Phase 0 设计基线（已通过独立验收，冻结状态收口中），未验证技术点标注为设计假设 / 尚未实测。
+- 全部文档标注为 Phase 0 设计基线（已正式冻结），未验证技术点标注为设计假设 / 尚未实测。
 
 ## 2. 文件清单与主要内容
 
@@ -30,10 +30,10 @@
 | --- | --- | --- |
 | `DESIGN_TASK_ACK.md` | 历史 | Phase 0 初期历史回执；已标注历史状态，规范位置见 `reports/phase0/` |
 | `README.md` | D08 | 产品定位、核心能力、八模块架构图、目录树、文档索引、仓库状态 |
-| `ROADMAP.md` | D08 | Phase 0–5 路线；Phase 0 设计基线已通过独立验收，PR #1 已合并并核验，正式冻结状态收口待最终复核 |
-| `CHANGELOG.md` | D08 | v0.1.0 初稿 + v0.2.0 审查修订条目 |
+| `ROADMAP.md` | D08 | Phase 0–5 路线；Phase 0 设计基线已正式冻结，PR #1 与 PR #2 均已合并并核验，Phase 1 尚未启动 |
+| `CHANGELOG.md` | D08 | 版本变更历史：v0.1.0 初稿、v0.2.x 审查修订、v0.3.0 状态收口、v0.4.0 正式冻结状态同步；当前版本 `[0.4.0]` |
 | `LICENSE` | D08 | MIT 许可草案 |
-| `OPEN_ISSUES.md` | 治理 | v0.2：九项已裁决移入"已裁决"区并指向决策文件；未决项保留责任人 / 影响 / 验证阶段；技术验证门 VG-01~03 |
+| `OPEN_ISSUES.md` | 治理 | v0.3：九项已裁决移入"已裁决"区并指向决策文件；未决项保留责任人 / 影响 / 验证阶段；技术验证门 VG-01~03 |
 | `tasks/phase0/PHASE0_DESIGN_TASK.md` | 任务书 | ChatGPT 制定的完整 D01–D08 任务书原文 |
 | `reports/phase0/DESIGN_TASK_ACK.md` | 回执 | AM-BOOTSTRAP-001 正式接单回执（规范位置） |
 | `reports/phase0/PHASE0_REVIEW_REPORT.md` | 审查 | 审查报告（修改清单、决策落实、一致性、Schema、自检、待裁决项） |
@@ -110,12 +110,12 @@
 ## 9. 推荐下一步工作
 
 1. ChatGPT 已完成独立设计验收并建议合并（PR #1 评论 `7612791915`）；PR #1 已合并，合并内容已独立核验。
-2. AM-P0-FREEZE-001 状态文档收口进行中，待 ChatGPT 对本次收口 PR 独立复核。
-3. 正式冻结的最终确认由项目负责人决定，不在本次收口中自行宣布。
+2. AM-P0-FREEZE-001 状态收口 PR #2 已合并并核验（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）；状态文档收口已完成。
+3. Phase 0 设计基线已正式冻结（AM-P0-FREEZE-002 状态同步）；PR #3 待 ChatGPT 独立复核，本次不合并。
 4. Phase 1 Skill MVP **未启动**；`MVP-plan.md` S1–S7 仅为未来计划，VG-03（WorkBuddy 真实 L1）属 Phase 1 S5。
 5. Phase 2 处理技术验证门 VG-01 / VG-02；三项验证门均未完成。
 
 ## 10. 交接声明
 
-- 本交接反映 Phase 0 设计已通过独立验收、PR #1 已合并并核验；**不代表正式基线冻结已完成**，冻结须经本次状态收口复核与项目负责人决定。
+- 本交接反映 Phase 0 设计已通过独立验收、PR #1 与 PR #2 均已合并并核验，**Phase 0 设计基线已正式冻结**；冻结不代表业务功能已实现或验证门已通过。
 - 本次不修改九项 PM 决策与四项 ADR 的实质内容，不启动 Phase 1，不改变任何验证门状态；如有冲突先记录提交，不自行改变已确认架构决策。

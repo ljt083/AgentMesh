@@ -4,12 +4,13 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 当前阶段 | Phase 0 — 设计基线已通过独立验收；正式基线冻结状态收口（AM-P0-FREEZE-001） |
-| 文档状态 | 设计基线已通过 ChatGPT 独立验收（PR #1 评论 `7612791915`），PR #1 已合并并核验；冻结状态收口待最终复核，Phase 1 未启动 |
+| 当前阶段 | Phase 0 — 设计基线已正式冻结；Phase 1 尚未启动 |
+| 文档状态 | D01–D08 已通过 ChatGPT 独立验收；PR #1 与状态收口 PR #2 均已合并并核验；Phase 0 设计基线已正式冻结，Phase 1 尚未启动 |
 | 实现状态 | **无业务代码、无 API 实现、无真实飞书连接**（仓库已建、文档已推送，见下） |
 | 仓库 | https://github.com/ljt083/AgentMesh （Public，独立于 MathFilm AI） |
 | 已确认决策 | ADR-0001 ~ ADR-0004；PM-DECISIONS-PHASE0（九项已生效决策） |
 | 基线合并 | PR #1 已合并至 `main`，Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911` |
+| 状态收口合并 | PR #2 已合并至 `main`，Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2` |
 | 独立性 | **与 MathFilm AI 完全解耦，可服务于任何项目** |
 
 ---
@@ -163,7 +164,7 @@ Phase 0 设计基线 → Phase 1 Skill MVP → Phase 2 协议验证与工具化 
 
 ## 8. 阅读提示
 
-- 所有文档均为 **Phase 0 设计基线（已通过独立验收，冻结状态收口中）**，描述的是目标设计，不是已实现能力。
+- 所有文档均为 **Phase 0 设计基线（已正式冻结）**，描述的是目标设计，不是已实现能力。
 - 飞书 API 细节、平台能力等标注为**设计假设，尚未实测**；Phase 2 接入前须核对官方文档并完成沙箱验证（DEC-P0-09）。
 - 已裁决事项见 `docs/decisions/PM-DECISIONS-PHASE0.md`；未解决事项见 `OPEN_ISSUES.md`；交接与自检见 `PHASE0_HANDOVER.md`。
 - 仓库已初始化 Git 并推送至 GitHub；本阶段**未连接真实飞书、未写业务代码、未部署生产环境**。

@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D07 |
 | 版本 | v0.1（Phase 0 设计稿） |
-| 状态 | Phase 0：设计基线已通过独立验收，PR #1 已合并并核验；正式基线冻结状态收口待最终复核（AM-P0-FREEZE-001）；Phase 1 未启动 |
+| 状态 | Phase 0 设计基线已正式冻结；Phase 1 尚未启动（S1–S7 未启动）。 |
 | 对应阶段 | Phase 1 — Skill MVP（本文件为规划，Stage 尚未实施） |
 | 相关文档 | PRD.md、system-design.md、protocol-spec.md、skill-standard.md、security-model.md |
 | 文档性质 | 实施与验收规划稿，不含实现代码 |
