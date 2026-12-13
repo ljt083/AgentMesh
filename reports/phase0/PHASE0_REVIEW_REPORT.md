@@ -211,8 +211,8 @@
 
 - **任务编号**：AM-P0-FREEZE-001。
 - **状态基准**：D01–D08 已通过独立设计验收；PR #1 已合并并核验；正式冻结待状态文档收口及最终复核；Phase 1 未启动。
-- **本次状态文档收口 Commit**：`COMMIT_SHA_PENDING`（提交后补齐；与原始设计合并 Commit `310222fde072a93d9fa764d7d9cefc06ab885911` 区分）。
-- **本次状态收口 PR**：`PR_NUMBER_PENDING`（创建后补齐）。
+- **本次状态文档收口 Commit**：`1ec2a4c0497134902208f9005aa7ef5405f5b9cd`（与原始设计合并 Commit `310222fde072a93d9fa764d7d9cefc06ab885911` 区分）。
+- **本次状态收口 PR**：#2（https://github.com/ljt083/AgentMesh/pull/2）。
 - **未改变**：九项 PM 决策、四项 ADR、架构 / 协议 / Schema / Skill 实质内容；VG-01 / VG-02 / VG-03 均未完成。
 
 ---
