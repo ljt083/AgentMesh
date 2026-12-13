@@ -31,9 +31,9 @@
 | `DESIGN_TASK_ACK.md` | 历史 | Phase 0 初期历史回执；已标注历史状态，规范位置见 `reports/phase0/` |
 | `README.md` | D08 | 产品定位、核心能力、八模块架构图、目录树、文档索引、仓库状态 |
 | `ROADMAP.md` | D08 | Phase 0–5 路线；Phase 0 设计基线已正式冻结，PR #1 与 PR #2 均已合并并核验，Phase 1 尚未启动 |
-| `CHANGELOG.md` | D08 | v0.1.0 初稿 + v0.2.0 审查修订条目 |
+| `CHANGELOG.md` | D08 | 版本变更历史：v0.1.0 初稿、v0.2.x 审查修订、v0.3.0 状态收口、v0.4.0 正式冻结状态同步；当前版本 `[0.4.0]` |
 | `LICENSE` | D08 | MIT 许可草案 |
-| `OPEN_ISSUES.md` | 治理 | v0.2：九项已裁决移入"已裁决"区并指向决策文件；未决项保留责任人 / 影响 / 验证阶段；技术验证门 VG-01~03 |
+| `OPEN_ISSUES.md` | 治理 | v0.3：九项已裁决移入"已裁决"区并指向决策文件；未决项保留责任人 / 影响 / 验证阶段；技术验证门 VG-01~03 |
 | `tasks/phase0/PHASE0_DESIGN_TASK.md` | 任务书 | ChatGPT 制定的完整 D01–D08 任务书原文 |
 | `reports/phase0/DESIGN_TASK_ACK.md` | 回执 | AM-BOOTSTRAP-001 正式接单回执（规范位置） |
 | `reports/phase0/PHASE0_REVIEW_REPORT.md` | 审查 | 审查报告（修改清单、决策落实、一致性、Schema、自检、待裁决项） |
