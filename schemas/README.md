@@ -4,7 +4,7 @@
 | --- | --- |
 | 适用协议版本 | `1.0` |
 | Schema 草稿版本 | JSON Schema Draft-07 |
-| 状态 | Phase 0：设计基线已通过独立验收，PR #1 已合并并核验；正式基线冻结状态收口待最终复核（AM-P0-FREEZE-001）；Phase 1 未启动。已通过设计期结构检查 + 真实 Draft-07 子集实例验证，ajv 认证校验器尚未实测（VG-02） |
+| 状态 | Phase 0 设计基线已正式冻结；Phase 1 尚未启动（S1–S7 未启动）。已通过设计期结构检查 + 真实 Draft-07 子集实例验证，ajv 认证校验器尚未实测（VG-02） |
 | 一致性来源 | `docs/protocol/protocol-spec.md`、`task-lifecycle.md`、`evidence-spec.md` |
 
 ## 1. 用途

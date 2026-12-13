@@ -2,8 +2,8 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 版本 | v0.3.0（文档状态版本，与 CHANGELOG `[0.3.0]` 一致；Phase 0 设计基线已通过独立验收，AM-P0-FREEZE-001 状态收口；不代表业务功能已实现） |
-| 状态 | Phase 0 设计基线已通过独立验收，PR #1 已合并并核验；正式冻结状态收口待最终复核；Phase 1–5 为规划，未开始 |
+| 版本 | v0.4.0（文档状态版本，与 CHANGELOG `[0.4.0]` 一致；Phase 0 设计基线已正式冻结；不代表业务功能已实现） |
+| 状态 | Phase 0 设计基线已正式冻结；Phase 1 尚未启动；Phase 1–5 为规划，未开始 |
 | 说明 | 本文件描述演进方向，不代表相关能力已实现 |
 | 仓库 | https://github.com/ljt083/AgentMesh |
 
@@ -24,15 +24,15 @@ flowchart LR
 
 ## Phase 0 — 设计基线（当前）
 
-**状态**：设计基线已通过 ChatGPT 独立验收（PR #1 评论 `7612791915`），PR #1 已合并并核验；正式基线冻结状态收口待最终复核（AM-P0-FREEZE-001）。Phase 1 未启动。
+**状态**：D01–D08 已通过 ChatGPT 独立验收；PR #1 与状态收口 PR #2 均已合并并核验（PR #2 Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）；**Phase 0 设计基线已正式冻结**。Phase 1 尚未启动。
 
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 产出完整、相互一致、可指导后续开发的产品与技术设计 |
 | 关键交付 | D01–D08 全部设计文档、协议样例、Schema 设计稿、PM 决策记录、审查报告、交接文档 |
 | 明确不做 | 业务代码、API 实现、真实飞书连接、生产环境操作 |
-| 已完成治理 | 仓库已初始化并推送；设计任务书纳入 `tasks/phase0/`；正式回执在 `reports/phase0/`；PR #1（`phase0/design-review` → `main`）已合并，Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`，合并内容已核验 |
-| 退出条件 | ChatGPT 独立验收通过、PR #1 已合并并核验；正式冻结由状态文档收口与最终复核确认 |
+| 已完成治理 | 仓库已初始化并推送；设计任务书纳入 `tasks/phase0/`；正式回执在 `reports/phase0/`；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）与 PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）均已合并并核验 |
+| 退出条件 | ChatGPT 独立验收通过、PR #1 与 PR #2 均已合并并核验；Phase 0 设计基线已正式冻结 |
 | 当前风险 | 飞书 API 假设待 Phase 2 沙箱验证（DEC-P0-09）；剩余 P1/P2 开放问题按阶段验证 |
 
 ## Phase 1 — Skill MVP

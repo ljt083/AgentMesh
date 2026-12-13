@@ -4,7 +4,7 @@
 | --- | --- |
 | 文档编号 | D03-A |
 | 版本 | v1.0（设计稿） |
-| 状态 | Phase 0：设计基线已通过独立验收，PR #1 已合并并核验；正式基线冻结状态收口待最终复核（AM-P0-FREEZE-001）；Phase 1 未启动 |
+| 状态 | Phase 0 设计基线已正式冻结；Phase 1 尚未启动（S1–S7 未启动）。 |
 | 协议版本 | `1.0`（MAJOR.MINOR） |
 | 相关文档 | task-lifecycle.md、evidence-spec.md、schemas/ |
 | 文档性质 | 协议设计稿与样例，不含运行代码 |
