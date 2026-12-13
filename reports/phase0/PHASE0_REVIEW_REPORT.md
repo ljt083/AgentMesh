@@ -10,7 +10,7 @@
 | 执行负责人 | WorkBuddy |
 | 首次审查提交 | 2026-12-11（Commit `c1f3447`） |
 | 最新修订 | 2026-12-11（按 ChatGPT 第二轮复审评论 `7611902129`，本轮 Commit 见 §0） |
-| 报告状态 | Phase 0 D01–D08 **已通过 ChatGPT 独立设计验收**（PR #1 评论 `7612791915`）；PR #1 与状态收口 PR #2 均已合并并核验；**Phase 0 设计基线已正式冻结**；Phase 1 尚未启动 |
+| 报告状态 | Phase 0 D01–D08 **已通过 ChatGPT 独立设计验收**（PR #1 评论 `7612791915`）；PR #1、状态收口 PR #2 与正式冻结同步 PR #3 均已合并并核验；**Phase 0 设计基线已正式冻结**；Phase 1 尚未启动 |
 | 重要声明 | 本报告中的自检结论由 WorkBuddy 执行方作出；其中 D01–D08 设计基线已由 ChatGPT 独立验收确认（PR #1 评论 `7612791915`）。**正式冻结不代表验证门通过或业务功能已实现** |
 
 ---
@@ -203,7 +203,7 @@
 4. **新加固项**：`review.schema.json` 的 REVISION_REQUIRED 空 `comments` 被拒、`revision_of` 强制 TaskId 格式——符合预期。
 5. **术语与 ADR**：不补记 ADR；"八个逻辑模块"作为架构描述与 PM 决策记录保留，ADR-0001~0004 不改。
 6. **L1 验证平台**：指定 WorkBuddy 为 Phase 1 S5 试点平台；VG-03 尚未验证通过。
-7. **基线冻结与合并（已闭环）**：PR #1 与状态收口 PR #2 均已合并并核验（PR #2 Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）；Phase 0 设计基线已正式冻结，Phase 1 尚未启动。
+7. **基线冻结与合并（已闭环）**：PR #1、状态收口 PR #2 与正式冻结同步 PR #3 均已合并并核验（PR #2 Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`；PR #3 Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`）；Phase 0 设计基线已正式冻结，Phase 1 尚未启动。
 
 ---
 

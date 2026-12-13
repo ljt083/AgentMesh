@@ -5,12 +5,13 @@
 | 项目 | 内容 |
 | --- | --- |
 | 当前阶段 | Phase 0 — 设计基线已正式冻结；Phase 1 尚未启动 |
-| 文档状态 | D01–D08 已通过 ChatGPT 独立验收；PR #1 与状态收口 PR #2 均已合并并核验；Phase 0 设计基线已正式冻结，Phase 1 尚未启动 |
+| 文档状态 | D01–D08 已通过 ChatGPT 独立验收；PR #1、状态收口 PR #2 与正式冻结同步 PR #3 均已合并并核验；Phase 0 设计基线已正式冻结，Phase 1 尚未启动 |
 | 实现状态 | **无业务代码、无 API 实现、无真实飞书连接**（仓库已建、文档已推送，见下） |
 | 仓库 | https://github.com/ljt083/AgentMesh （Public，独立于 MathFilm AI） |
 | 已确认决策 | ADR-0001 ~ ADR-0004；PM-DECISIONS-PHASE0（九项已生效决策） |
 | 基线合并 | PR #1 已合并至 `main`，Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911` |
 | 状态收口合并 | PR #2 已合并至 `main`，Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2` |
+| 正式冻结同步合并 | PR #3 已合并至 `main` 并核验，Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`（head `aba0fffceee0e49a22c814016dbef8162bee4bc5`） |
 | 独立性 | **与 MathFilm AI 完全解耦，可服务于任何项目** |
 
 ---
