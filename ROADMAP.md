@@ -24,15 +24,15 @@ flowchart LR
 
 ## Phase 0 — 设计基线（当前）
 
-**状态**：D01–D08 已通过 ChatGPT 独立验收；PR #1 与状态收口 PR #2 均已合并并核验（PR #2 Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）；**Phase 0 设计基线已正式冻结**。Phase 1 尚未启动。
+**状态**：D01–D08 已通过 ChatGPT 独立验收；PR #1、状态收口 PR #2 与正式冻结同步 PR #3 均已合并并核验（PR #2 Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`；PR #3 Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`）；**Phase 0 设计基线已正式冻结**。Phase 1 尚未启动。
 
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 产出完整、相互一致、可指导后续开发的产品与技术设计 |
 | 关键交付 | D01–D08 全部设计文档、协议样例、Schema 设计稿、PM 决策记录、审查报告、交接文档 |
 | 明确不做 | 业务代码、API 实现、真实飞书连接、生产环境操作 |
-| 已完成治理 | 仓库已初始化并推送；设计任务书纳入 `tasks/phase0/`；正式回执在 `reports/phase0/`；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）与 PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）均已合并并核验 |
-| 退出条件 | ChatGPT 独立验收通过、PR #1 与 PR #2 均已合并并核验；Phase 0 设计基线已正式冻结 |
+| 已完成治理 | 仓库已初始化并推送；设计任务书纳入 `tasks/phase0/`；正式回执在 `reports/phase0/`；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）、PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）与 PR #3（Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`）均已合并并核验 |
+| 退出条件 | ChatGPT 独立验收通过、PR #1、PR #2 与 PR #3 均已合并并核验；Phase 0 设计基线已正式冻结 |
 | 当前风险 | 飞书 API 假设待 Phase 2 沙箱验证（DEC-P0-09）；剩余 P1/P2 开放问题按阶段验证 |
 
 ## Phase 1 — Skill MVP

@@ -9,8 +9,8 @@
 | 任务负责人 / 最终验收人 | ChatGPT（产品经理、系统架构师） |
 | 初版交接日期 | 2026-12-10 |
 | 本版修订日期 | 2026-12-13 |
-| 交付状态 | **Phase 0 D01–D08 已通过 ChatGPT 独立设计验收（PR #1 评论 `7612791915`）；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）与状态收口 PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）均已合并并核验；Phase 0 设计基线已正式冻结；Phase 1 尚未启动** |
-| 工作分支 | 本次正式冻结状态同步分支 `phase0/final-freeze-status` → `main`（PR #3 待复核）；历史分支 `phase0/design-review`、`phase0/baseline-freeze-status` 均已合并 |
+| 交付状态 | **Phase 0 D01–D08 已通过 ChatGPT 独立设计验收（PR #1 评论 `7612791915`）；PR #1（Merge Commit `310222fde072a93d9fa764d7d9cefc06ab885911`）、状态收口 PR #2（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）与正式冻结同步 PR #3（Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`）均已合并并核验；Phase 0 设计基线已正式冻结；Phase 1 尚未启动** |
+| 工作分支 | 正式冻结状态同步分支 `phase0/final-freeze-status` → `main`（PR #3 已合并并核验）；历史分支 `phase0/design-review`、`phase0/baseline-freeze-status` 均已合并 |
 | 重要声明 | **正式冻结只表示 Phase 0 设计基线定稿，不代表业务功能已实现或验证门已通过。**Phase 1 尚未启动，VG-01 / VG-02 / VG-03 均未完成。 |
 
 ---
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | `DESIGN_TASK_ACK.md` | 历史 | Phase 0 初期历史回执；已标注历史状态，规范位置见 `reports/phase0/` |
 | `README.md` | D08 | 产品定位、核心能力、八模块架构图、目录树、文档索引、仓库状态 |
-| `ROADMAP.md` | D08 | Phase 0–5 路线；Phase 0 设计基线已正式冻结，PR #1 与 PR #2 均已合并并核验，Phase 1 尚未启动 |
+| `ROADMAP.md` | D08 | Phase 0–5 路线；Phase 0 设计基线已正式冻结，PR #1、PR #2 与 PR #3 均已合并并核验，Phase 1 尚未启动 |
 | `CHANGELOG.md` | D08 | 版本变更历史：v0.1.0 初稿、v0.2.x 审查修订、v0.3.0 状态收口、v0.4.0 正式冻结状态同步；当前版本 `[0.4.0]` |
 | `LICENSE` | D08 | MIT 许可草案 |
 | `OPEN_ISSUES.md` | 治理 | v0.3：九项已裁决移入"已裁决"区并指向决策文件；未决项保留责任人 / 影响 / 验证阶段；技术验证门 VG-01~03 |
@@ -111,11 +111,11 @@
 
 1. ChatGPT 已完成独立设计验收并建议合并（PR #1 评论 `7612791915`）；PR #1 已合并，合并内容已独立核验。
 2. AM-P0-FREEZE-001 状态收口 PR #2 已合并并核验（Merge Commit `b2e28be6f814522a98b300a9c3faf42a159fc3d2`）；状态文档收口已完成。
-3. Phase 0 设计基线已正式冻结（AM-P0-FREEZE-002 状态同步）；PR #3 待 ChatGPT 独立复核，本次不合并。
+3. Phase 0 设计基线已正式冻结（AM-P0-FREEZE-002 状态同步）；正式冻结同步 PR #3 已合并至 `main` 并核验（Merge Commit `d189b9c4d2b94a534908ed3421591c7dd50a66f0`）。
 4. Phase 1 Skill MVP **未启动**；`MVP-plan.md` S1–S7 仅为未来计划，VG-03（WorkBuddy 真实 L1）属 Phase 1 S5。
 5. Phase 2 处理技术验证门 VG-01 / VG-02；三项验证门均未完成。
 
 ## 10. 交接声明
 
-- 本交接反映 Phase 0 设计已通过独立验收、PR #1 与 PR #2 均已合并并核验，**Phase 0 设计基线已正式冻结**；冻结不代表业务功能已实现或验证门已通过。
+- 本交接反映 Phase 0 设计已通过独立验收、PR #1、PR #2 与 PR #3 均已合并并核验，**Phase 0 设计基线已正式冻结**；冻结不代表业务功能已实现或验证门已通过。
 - 本次不修改九项 PM 决策与四项 ADR 的实质内容，不启动 Phase 1，不改变任何验证门状态；如有冲突先记录提交，不自行改变已确认架构决策。
